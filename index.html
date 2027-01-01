@@ -571,26 +571,46 @@ function drawGame(dt){bgFade=clamp(bgFade+dt*1.4,0,1);
  if(isGameOver){gameOverT+=dt;if(gameOverT>.5)panelShown=true;
   if(panelShown)drawGameOver()}
  else hit(0,0,W,H,dropCube)}
+function drawBalloon(cx,cy,w,h,tailX,accent,fill,up){ctx.save();
+ const x=cx-w/2,y=cy-h/2,r=22;
+ ctx.beginPath();
+ ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+ ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+ if(up){ctx.lineTo(x+w-r,y+h)}else{ctx.lineTo(tailX+16,y+h);ctx.lineTo(tailX,y+h+20);ctx.lineTo(tailX-16,y+h)}
+ ctx.lineTo(x+r,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-r);
+ ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath();
+ ctx.fillStyle=fill||'#fffbe8';ctx.fill();
+ ctx.lineWidth=5;ctx.strokeStyle=accent;ctx.lineJoin='round';ctx.stroke();
+ if(up){ctx.beginPath();ctx.moveTo(tailX-16,y+2);ctx.lineTo(tailX,y-18);ctx.lineTo(tailX+16,y+2);ctx.closePath();ctx.fillStyle=fill||'#fffbe8';ctx.fill();ctx.stroke()}
+ ctx.restore()}
 function drawGameOver(){const dy=H-844;ctx.fillStyle='rgba(0,0,0,.45)';ctx.fillRect(0,0,W,H);
- drawImgC('box_menus',W/2,430+dy,356,223);
- text(''+count,W/2,368+dy,54,'#fff');
- text(T[lang].recorde+best,W/2,412+dy,20,'#ffe45e');
+ const junina=theme==='junina';
+ const accent=junina?'#2e8b1e':'#1c5fa8', accent2=junina?'#e8a00c':'#d42a2a';
+ drawImgC('box_menus',W/2,405+dy,356,223);
+ text(''+count,W/2,345+dy,54,'#fff');
+ text(T[lang].recorde+best,W/2,388+dy,20,'#ffe45e');
  /* contagem original: arte presente, timer nunca rodava nos builds (startCount sem chamador) */
- drawImgC('btn_contagem_regressiva',W/2,478+dy,64,65);
- drawImgC('btn_contagem_regressiva_anel',W/2,478+dy,64,65);
- text('5',W/2,480+dy,26,'#fff');
- /* os DOIS botões originais, ambos continue GRÁTIS e ilimitado */
- drawImgC('btn_continue_ads',108,612+dy,142,128);
- drawImgC('btn_continue_pago',W-108,612+dy,142,128);
- text(T[lang].gratis,108,692+dy,22,'#7CFC00');
- text(T[lang].gratis,W-108,692+dy,22,'#7CFC00');
- hit(37,548+dy,142,128,()=>continueFree());
- hit(W-179,548+dy,142,128,()=>continueFree());
- drawImgC('btn_replay',108,762+dy,76,77);
- drawImgC('btn_sair',W-108,762+dy,76,77);
- hit(70,724+dy,76,77,()=>{sfx('botao');restartExplode()});
- hit(W-146,724+dy,76,77,()=>{invalidateAudio();panel=null;enterMenu(false)})}
-
+ drawImgC('btn_contagem_regressiva',W/2,442+dy,58,59);
+ drawImgC('btn_contagem_regressiva_anel',W/2,442+dy,58,59);
+ text('5',W/2,444+dy,24,'#fff');
+ /* balãozinho da piada do Rodrigo: um botão só, continue continua GRÁTIS */
+ drawBalloon(W/2,532+dy,338,88,W/2,accent);
+ text('Tente outra vez pagando',W/2,514+dy,21,'#4a2c00',null,false);
+ text('só apenas ',W/2-52,545+dy,21,'#4a2c00',null,false);
+ text('mil reais',W/2+62,545+dy,27,accent2,null,false);
+ /* UM botão só de continue (o pago, pela piada) — grátis e ilimitado ao tocar */
+ drawImgC('btn_continue_pago',W/2,662+dy,152,137);
+ drawImgC('dinheiro',W/2+12,689+dy,64,32); /* maçinho de dinheiro no meio do balão amarelo */
+ hit(W/2-76,594+dy,152,137,()=>continueFree());
+ /* segundo aviso, mesmo tema, com o Jesus/Chessus */
+ drawBalloon(W/2,758+dy,338,62,W/2,accent2,'#eaf7ff',true);
+ drawImgC('chessus_menu',70,758+dy,80,46);
+ text('Mas preste atenção:',218,744+dy,17,'#4a2c00',null,false);
+ text('esse dinheirinho vai pra Chessus',218,768+dy,16,accent,null,false);
+ drawImgC('btn_replay',52,812+dy,56,57);
+ drawImgC('btn_sair',W-52,812+dy,56,57);
+ hit(24,784+dy,56,57,()=>{sfx('botao');restartExplode()});
+ hit(W-80,784+dy,56,57,()=>{invalidateAudio();panel=null;enterMenu(false)})}
 /* ---------- loop / toque ---------- */
 let last=performance.now();
 function frame(now){const rawDt=(now-last)/1000,dt=clamp(rawDt,0,.05);last=now;
