@@ -1,0 +1,2828 @@
+{
+ "images": [
+  {
+   "name": "bg_common_1",
+   "src": "v17.10.6/images/Sprite/backgrounds_001_132.png",
+   "src_size": [
+    288,
+    512
+   ],
+   "shipped": [
+    720,
+    1280
+   ],
+   "bytes": 725088
+  },
+  {
+   "name": "bg_common_2",
+   "src": "v17.10.6/images/Sprite/backgrounds_002_150.png",
+   "src_size": [
+    288,
+    512
+   ],
+   "shipped": [
+    720,
+    1280
+   ],
+   "bytes": 998260
+  },
+  {
+   "name": "bg_common_3",
+   "src": "v17.10.6/images/Sprite/backgrounds_003_178.png",
+   "src_size": [
+    288,
+    512
+   ],
+   "shipped": [
+    720,
+    1280
+   ],
+   "bytes": 305709
+  },
+  {
+   "name": "bg_common_4",
+   "src": "v17.10.6/images/Sprite/backgrounds_004_184.png",
+   "src_size": [
+    288,
+    512
+   ],
+   "shipped": [
+    720,
+    1280
+   ],
+   "bytes": 673817
+  },
+  {
+   "name": "bg_common_5",
+   "src": "v17.10.6/images/Sprite/backgrounds_005_152.png",
+   "src_size": [
+    288,
+    512
+   ],
+   "shipped": [
+    720,
+    1280
+   ],
+   "bytes": 557827
+  },
+  {
+   "name": "bg_common_6",
+   "src": "v17.10.6/images/Sprite/backgrounds_006_172.png",
+   "src_size": [
+    288,
+    512
+   ],
+   "shipped": [
+    720,
+    1280
+   ],
+   "bytes": 393827
+  },
+  {
+   "name": "bg_cinematic",
+   "src": "v17.10.6/images/Sprite/background_cinematic_tower_19.png",
+   "src_size": [
+    288,
+    512
+   ],
+   "shipped": [
+    720,
+    1280
+   ],
+   "bytes": 76025
+  },
+  {
+   "name": "bg_quadrinho",
+   "src": "v17.10.6/images/Sprite/quadrinho_splash_bckg_22.png",
+   "src_size": [
+    288,
+    512
+   ],
+   "shipped": [
+    720,
+    1280
+   ],
+   "bytes": 49623
+  },
+  {
+   "name": "quadrinho_1",
+   "src": "v17.10.6/images/Sprite/quadrinho_001_21.png",
+   "src_size": [
+    512,
+    311
+   ],
+   "shipped": [
+    1024,
+    622
+   ],
+   "bytes": 422354
+  },
+  {
+   "name": "quadrinho_2",
+   "src": "v17.10.6/images/Sprite/quadrinho_002_26.png",
+   "src_size": [
+    512,
+    185
+   ],
+   "shipped": [
+    1024,
+    370
+   ],
+   "bytes": 195312
+  },
+  {
+   "name": "quadrinho_3",
+   "src": "v17.10.6/images/Sprite/quadrinho_003_23.png",
+   "src_size": [
+    512,
+    245
+   ],
+   "shipped": [
+    1024,
+    490
+   ],
+   "bytes": 472011
+  },
+  {
+   "name": "quadrinho_4",
+   "src": "v17.10.6/images/Sprite/quadrinho_004_27.png",
+   "src_size": [
+    512,
+    330
+   ],
+   "shipped": [
+    1024,
+    660
+   ],
+   "bytes": 324671
+  },
+  {
+   "name": "splash_2d",
+   "src": "v17.10.6/images/Sprite/splash_screen_2d_20.png",
+   "src_size": [
+    1080,
+    762
+   ],
+   "shipped": [
+    1080,
+    762
+   ],
+   "bytes": 209873
+  },
+  {
+   "name": "splash_gs",
+   "src": "v17.10.6/images/Sprite/splash_screen_gs_25.png",
+   "src_size": [
+    512,
+    294
+   ],
+   "shipped": [
+    1024,
+    588
+   ],
+   "bytes": 175949
+  },
+  {
+   "name": "splash_ip",
+   "src": "v17.10.6/images/Sprite/splash_screen_ip_28.png",
+   "src_size": [
+    512,
+    294
+   ],
+   "shipped": [
+    1024,
+    588
+   ],
+   "bytes": 124479
+  },
+  {
+   "name": "multidao",
+   "src": "v17.10.6/images/Sprite/multidao_125.png",
+   "src_size": [
+    1080,
+    302
+   ],
+   "shipped": [
+    1080,
+    302
+   ],
+   "bytes": 367213
+  },
+  {
+   "name": "chessus_menu",
+   "src": "v17.10.6/images/Sprite/chessus_menu_feliz_155.png",
+   "src_size": [
+    512,
+    292
+   ],
+   "shipped": [
+    1024,
+    584
+   ],
+   "bytes": 334457
+  },
+  {
+   "name": "chessus_tall",
+   "src": "v17.10.6/images/Sprite/chessus_182.png",
+   "src_size": [
+    175,
+    512
+   ],
+   "shipped": [
+    350,
+    1024
+   ],
+   "bytes": 261817
+  },
+  {
+   "name": "godray",
+   "src": "v17.10.6/images/Sprite/godray_atras_logo_170.png",
+   "src_size": [
+    256,
+    256
+   ],
+   "shipped": [
+    768,
+    768
+   ],
+   "bytes": 140980
+  },
+  {
+   "name": "nuvem_baixo",
+   "src": "v17.10.6/images/Sprite/nuvem_baixo_160.png",
+   "src_size": [
+    512,
+    238
+   ],
+   "shipped": [
+    1024,
+    476
+   ],
+   "bytes": 40296
+  },
+  {
+   "name": "nuvem_cima",
+   "src": "v17.10.6/images/Sprite/nuvem_cima_174.png",
+   "src_size": [
+    512,
+    373
+   ],
+   "shipped": [
+    1024,
+    746
+   ],
+   "bytes": 119326
+  },
+  {
+   "name": "nuvem_gameplay",
+   "src": "v17.10.6/images/Sprite/nuvem_gameplay_136.png",
+   "src_size": [
+    512,
+    238
+   ],
+   "shipped": [
+    1024,
+    476
+   ],
+   "bytes": 95494
+  },
+  {
+   "name": "perfeccao",
+   "src": "v17.10.6/images/Sprite/texto_perfecchon_129.png",
+   "src_size": [
+    510,
+    111
+   ],
+   "shipped": [
+    1024,
+    223
+   ],
+   "bytes": 224214
+  },
+  {
+   "name": "box_menus",
+   "src": "v17.10.6/images/Sprite/box_menus_139.png",
+   "src_size": [
+    512,
+    320
+   ],
+   "shipped": [
+    1024,
+    640
+   ],
+   "bytes": 144089
+  },
+  {
+   "name": "box_info",
+   "src": "v17.10.6/images/Sprite/box_info_193.png",
+   "src_size": [
+    941,
+    1027
+   ],
+   "shipped": [
+    941,
+    1027
+   ],
+   "bytes": 155949
+  },
+  {
+   "name": "ranking_row1",
+   "src": "v17.10.6/images/Sprite/base_nome_ranking_001_177.png",
+   "src_size": [
+    512,
+    54
+   ],
+   "shipped": [
+    1024,
+    108
+   ],
+   "bytes": 24269
+  },
+  {
+   "name": "ranking_row2",
+   "src": "v17.10.6/images/Sprite/base_nome_ranking_002_131.png",
+   "src_size": [
+    512,
+    54
+   ],
+   "shipped": [
+    1024,
+    108
+   ],
+   "bytes": 24903
+  },
+  {
+   "name": "seta_ranking",
+   "src": "v17.10.6/images/Sprite/seta_ranking_149.png",
+   "src_size": [
+    120,
+    128
+   ],
+   "shipped": [
+    240,
+    256
+   ],
+   "bytes": 48389
+  },
+  {
+   "name": "cube_side",
+   "src": "v17.10.6/images/Texture2D/textura_dinheiro_lateral_32.png",
+   "src_size": [
+    1024,
+    256
+   ],
+   "shipped": [
+    1024,
+    256
+   ],
+   "bytes": 41510
+  },
+  {
+   "name": "cube_top",
+   "src": "v17.10.6/images/Texture2D/textura_dinheiros_topo_35.png",
+   "src_size": [
+    512,
+    512
+   ],
+   "shipped": [
+    512,
+    512
+   ],
+   "bytes": 147000
+  },
+  {
+   "name": "dinheiro",
+   "src": "v17.10.6/images/Texture2D/dinheiro_01_21.png",
+   "src_size": [
+    128,
+    64
+   ],
+   "shipped": [
+    512,
+    256
+   ],
+   "bytes": 96031
+  },
+  {
+   "name": "confetti",
+   "src": "v17.10.6/images/Texture2D/confetti2x2_46.png",
+   "src_size": [
+    512,
+    512
+   ],
+   "shipped": [
+    2048,
+    2048
+   ],
+   "bytes": 227085
+  },
+  {
+   "name": "perfect_pile",
+   "src": "v17.10.6/images/Texture2D/perfectPile_49.png",
+   "src_size": [
+    128,
+    128
+   ],
+   "shipped": [
+    512,
+    512
+   ],
+   "bytes": 3018
+  },
+  {
+   "name": "btn_play",
+   "src": "v17.10.6/images/Sprite/botao_play_171.png",
+   "src_size": [
+    243,
+    245
+   ],
+   "shipped": [
+    486,
+    490
+   ],
+   "bytes": 185926
+  },
+  {
+   "name": "btn_replay",
+   "src": "v17.10.6/images/Sprite/botao_replay_151.png",
+   "src_size": [
+    243,
+    245
+   ],
+   "shipped": [
+    486,
+    490
+   ],
+   "bytes": 218185
+  },
+  {
+   "name": "btn_sair",
+   "src": "v17.10.6/images/Sprite/botao_sair_176.png",
+   "src_size": [
+    243,
+    245
+   ],
+   "shipped": [
+    486,
+    490
+   ],
+   "bytes": 201374
+  },
+  {
+   "name": "btn_ranking",
+   "src": "v17.10.6/images/Sprite/botao_ranking_143.png",
+   "src_size": [
+    143,
+    144
+   ],
+   "shipped": [
+    286,
+    288
+   ],
+   "bytes": 80461
+  },
+  {
+   "name": "btn_conquistas",
+   "src": "v17.10.6/images/Sprite/botao_conquistas_166.png",
+   "src_size": [
+    127,
+    128
+   ],
+   "shipped": [
+    254,
+    256
+   ],
+   "bytes": 79043
+  },
+  {
+   "name": "btn_dizimo",
+   "src": "v17.10.6/images/Sprite/botao_dizimo_183.png",
+   "src_size": [
+    250,
+    230
+   ],
+   "shipped": [
+    500,
+    460
+   ],
+   "bytes": 206145
+  },
+  {
+   "name": "btn_preco_dizimo",
+   "src": "v17.10.6/images/Sprite/botao_preco_dizimo_191.png",
+   "src_size": [
+    223,
+    107
+   ],
+   "shipped": [
+    446,
+    214
+   ],
+   "bytes": 48336
+  },
+  {
+   "name": "btn_info",
+   "src": "v17.10.6/images/Sprite/botao_info_144.png",
+   "src_size": [
+    127,
+    128
+   ],
+   "shipped": [
+    254,
+    256
+   ],
+   "bytes": 79518
+  },
+  {
+   "name": "btn_som_on",
+   "src": "v17.10.6/images/Sprite/botao_som_on_163.png",
+   "src_size": [
+    127,
+    128
+   ],
+   "shipped": [
+    254,
+    256
+   ],
+   "bytes": 88824
+  },
+  {
+   "name": "btn_som_off",
+   "src": "v17.10.6/images/Sprite/botao_som_off_173.png",
+   "src_size": [
+    127,
+    128
+   ],
+   "shipped": [
+    254,
+    256
+   ],
+   "bytes": 77850
+  },
+  {
+   "name": "btn_share",
+   "src": "v17.10.6/images/Sprite/botao_share_140.png",
+   "src_size": [
+    143,
+    144
+   ],
+   "shipped": [
+    286,
+    288
+   ],
+   "bytes": 104300
+  },
+  {
+   "name": "btn_rate",
+   "src": "v17.10.6/images/Sprite/botao_rate_127.png",
+   "src_size": [
+    143,
+    144
+   ],
+   "shipped": [
+    286,
+    288
+   ],
+   "bytes": 97124
+  },
+  {
+   "name": "btn_facebook",
+   "src": "v17.10.6/images/Sprite/botao_facebook_154.png",
+   "src_size": [
+    113,
+    114
+   ],
+   "shipped": [
+    226,
+    228
+   ],
+   "bytes": 57854
+  },
+  {
+   "name": "btn_twitter",
+   "src": "v17.10.6/images/Sprite/botao_twitter_142.png",
+   "src_size": [
+    113,
+    114
+   ],
+   "shipped": [
+    226,
+    228
+   ],
+   "bytes": 60158
+  },
+  {
+   "name": "btn_youtube",
+   "src": "v17.10.6/images/Sprite/botao_youtube_135.png",
+   "src_size": [
+    113,
+    114
+   ],
+   "shipped": [
+    226,
+    228
+   ],
+   "bytes": 57902
+  },
+  {
+   "name": "btn_playstore",
+   "src": "v17.10.6/images/Sprite/botao_playstore_180.png",
+   "src_size": [
+    113,
+    114
+   ],
+   "shipped": [
+    226,
+    228
+   ],
+   "bytes": 66092
+  },
+  {
+   "name": "btn_continue_ads",
+   "src": "v17.10.6/images/Sprite/botao_continue_ads_161.png",
+   "src_size": [
+    256,
+    230
+   ],
+   "shipped": [
+    512,
+    460
+   ],
+   "bytes": 214996
+  },
+  {
+   "name": "btn_continue_pago",
+   "src": "v17.10.6/images/Sprite/botao_continue_pago_168.png",
+   "src_size": [
+    256,
+    231
+   ],
+   "shipped": [
+    512,
+    462
+   ],
+   "bytes": 216620
+  },
+  {
+   "name": "btn_contagem_regressiva",
+   "src": "v17.10.6/images/Sprite/botao_contagem_regressiva_162.png",
+   "src_size": [
+    127,
+    128
+   ],
+   "shipped": [
+    254,
+    256
+   ],
+   "bytes": 54659
+  },
+  {
+   "name": "btn_contagem_regressiva_anel",
+   "src": "v17.10.6/images/Sprite/botao_contagem_regressiva_anel_156.png",
+   "src_size": [
+    126,
+    127
+   ],
+   "shipped": [
+    252,
+    254
+   ],
+   "bytes": 32863
+  },
+  {
+   "name": "btn_skip",
+   "src": "v17.10.6/images/Sprite/botao_skip_24.png",
+   "src_size": [
+    128,
+    85
+   ],
+   "shipped": [
+    256,
+    170
+   ],
+   "bytes": 50491
+  },
+  {
+   "name": "btn_premios_pt",
+   "src": "v17.10.6/images/Sprite/btPromo_101.png",
+   "src_size": [
+    512,
+    364
+   ],
+   "shipped": [
+    1024,
+    728
+   ],
+   "bytes": 449803
+  },
+  {
+   "name": "btn_premios_en",
+   "src": "v17.10.6/images/Sprite/btPromo_106.png",
+   "src_size": [
+    512,
+    364
+   ],
+   "shipped": [
+    1024,
+    728
+   ],
+   "bytes": 430675
+  },
+  {
+   "name": "btn_idioma_br",
+   "src": "v17.10.6/images/Sprite/btIdioma_105.png",
+   "src_size": [
+    127,
+    128
+   ],
+   "shipped": [
+    254,
+    256
+   ],
+   "bytes": 79119
+  },
+  {
+   "name": "btn_idioma_us",
+   "src": "v17.10.6/images/Sprite/btIdioma_103.png",
+   "src_size": [
+    127,
+    128
+   ],
+   "shipped": [
+    254,
+    256
+   ],
+   "bytes": 77170
+  },
+  {
+   "name": "checkmark",
+   "src": "v17.10.6/images/Sprite/Checkmark_96.png",
+   "src_size": [
+    27,
+    23
+   ],
+   "shipped": [
+    108,
+    92
+   ],
+   "bytes": 6938
+  },
+  {
+   "name": "junina_bg_1",
+   "src": "v0.1.5/images/Sprite/backgrounds_festa_junina_01_141.png",
+   "src_size": [
+    288,
+    512
+   ],
+   "shipped": [
+    720,
+    1280
+   ],
+   "bytes": 370826
+  },
+  {
+   "name": "junina_bg_2",
+   "src": "v0.1.5/images/Sprite/backgrounds_festa_junina_02_113.png",
+   "src_size": [
+    288,
+    512
+   ],
+   "shipped": [
+    720,
+    1280
+   ],
+   "bytes": 245286
+  },
+  {
+   "name": "junina_bg_3",
+   "src": "v0.1.5/images/Sprite/backgrounds_festa_junina_03_106.png",
+   "src_size": [
+    288,
+    512
+   ],
+   "shipped": [
+    720,
+    1280
+   ],
+   "bytes": 351041
+  },
+  {
+   "name": "junina_logo_pt",
+   "src": "v0.1.5/images/Sprite/logo_torre_festa_junina_pt_100.png",
+   "src_size": [
+    512,
+    397
+   ],
+   "shipped": [
+    1024,
+    794
+   ],
+   "bytes": 588487
+  },
+  {
+   "name": "junina_logo_en",
+   "src": "v0.1.5/images-hash/Sprite/logoGame_a842904c.png",
+   "src_size": [
+    512,
+    397
+   ],
+   "shipped": [
+    1024,
+    794
+   ],
+   "bytes": 560147
+  },
+  {
+   "name": "junina_bandeirinhas",
+   "src": "v0.1.5/images/Sprite/badeirinhas_tela_print_102.png",
+   "src_size": [
+    576,
+    1024
+   ],
+   "shipped": [
+    576,
+    1024
+   ],
+   "bytes": 148297
+  },
+  {
+   "name": "junina_pastor_print",
+   "src": "v0.1.5/images/Sprite/pastor_tela_print_festa_junina_138.png",
+   "src_size": [
+    315,
+    512
+   ],
+   "shipped": [
+    630,
+    1024
+   ],
+   "bytes": 259834
+  },
+  {
+   "name": "junina_chessus_print",
+   "src": "v0.1.5/images/Sprite/chessus_tela_printf_festa_junina_137.png",
+   "src_size": [
+    189,
+    512
+   ],
+   "shipped": [
+    378,
+    1024
+   ],
+   "bytes": 223791
+  },
+  {
+   "name": "junina_pastor_nuvem",
+   "src": "v0.1.5/images/Sprite/animacao_pastor_ingame_nuvem_98.png",
+   "src_size": [
+    512,
+    241
+   ],
+   "shipped": [
+    1024,
+    482
+   ],
+   "bytes": 164949
+  },
+  {
+   "name": "junina_pastor_01_1",
+   "src": "v0.1.5/images/Sprite/pastor_01_1_150.png",
+   "src_size": [
+    130,
+    150
+   ],
+   "shipped": [
+    260,
+    300
+   ],
+   "bytes": 72684
+  },
+  {
+   "name": "junina_pastor_01_2",
+   "src": "v0.1.5/images/Sprite/pastor_01_2_158.png",
+   "src_size": [
+    130,
+    146
+   ],
+   "shipped": [
+    260,
+    292
+   ],
+   "bytes": 73055
+  },
+  {
+   "name": "junina_pastor_01_3",
+   "src": "v0.1.5/images/Sprite/pastor_01_3_165.png",
+   "src_size": [
+    131,
+    147
+   ],
+   "shipped": [
+    262,
+    294
+   ],
+   "bytes": 66164
+  },
+  {
+   "name": "junina_pastor_01_4",
+   "src": "v0.1.5/images/Sprite/pastor_01_4_171.png",
+   "src_size": [
+    130,
+    149
+   ],
+   "shipped": [
+    260,
+    298
+   ],
+   "bytes": 63301
+  },
+  {
+   "name": "junina_pastor_02_0",
+   "src": "v0.1.5/images/Sprite/pastor_02_0_142.png",
+   "src_size": [
+    295,
+    254
+   ],
+   "shipped": [
+    590,
+    508
+   ],
+   "bytes": 137285
+  },
+  {
+   "name": "junina_pastor_02_1",
+   "src": "v0.1.5/images/Sprite/pastor_02_1_151.png",
+   "src_size": [
+    303,
+    259
+   ],
+   "shipped": [
+    606,
+    518
+   ],
+   "bytes": 138625
+  },
+  {
+   "name": "junina_pastor_02_4",
+   "src": "v0.1.5/images/Sprite/pastor_02_4_172.png",
+   "src_size": [
+    131,
+    163
+   ],
+   "shipped": [
+    262,
+    326
+   ],
+   "bytes": 61934
+  },
+  {
+   "name": "junina_pastor_02_5",
+   "src": "v0.1.5/images/Sprite/pastor_02_5_177.png",
+   "src_size": [
+    131,
+    183
+   ],
+   "shipped": [
+    262,
+    366
+   ],
+   "bytes": 82854
+  },
+  {
+   "name": "junina_pastor_02_6",
+   "src": "v0.1.5/images/Sprite/pastor_02_6_180.png",
+   "src_size": [
+    131,
+    168
+   ],
+   "shipped": [
+    262,
+    336
+   ],
+   "bytes": 77266
+  },
+  {
+   "name": "junina_pastor_03_0",
+   "src": "v0.1.5/images/Sprite/pastor_03_0_112.png",
+   "src_size": [
+    289,
+    174
+   ],
+   "shipped": [
+    578,
+    348
+   ],
+   "bytes": 89407
+  },
+  {
+   "name": "junina_pastor_03_1",
+   "src": "v0.1.5/images/Sprite/pastor_03_1_147.png",
+   "src_size": [
+    131,
+    263
+   ],
+   "shipped": [
+    262,
+    526
+   ],
+   "bytes": 69613
+  },
+  {
+   "name": "junina_pastor_03_2",
+   "src": "v0.1.5/images/Sprite/pastor_03_2_155.png",
+   "src_size": [
+    131,
+    164
+   ],
+   "shipped": [
+    262,
+    328
+   ],
+   "bytes": 73924
+  },
+  {
+   "name": "junina_pastor_03_3",
+   "src": "v0.1.5/images/Sprite/pastor_03_3_162.png",
+   "src_size": [
+    131,
+    153
+   ],
+   "shipped": [
+    262,
+    306
+   ],
+   "bytes": 65887
+  },
+  {
+   "name": "junina_pastor_03_4",
+   "src": "v0.1.5/images/Sprite/pastor_03_4_168.png",
+   "src_size": [
+    130,
+    169
+   ],
+   "shipped": [
+    260,
+    338
+   ],
+   "bytes": 78290
+  },
+  {
+   "name": "junina_pastor_03_5",
+   "src": "v0.1.5/images/Sprite/pastor_03_5_175.png",
+   "src_size": [
+    130,
+    167
+   ],
+   "shipped": [
+    260,
+    334
+   ],
+   "bytes": 79142
+  },
+  {
+   "name": "junina_pastor_04_0",
+   "src": "v0.1.5/images/Sprite/pastor_04_0_144.png",
+   "src_size": [
+    289,
+    185
+   ],
+   "shipped": [
+    578,
+    370
+   ],
+   "bytes": 114043
+  },
+  {
+   "name": "junina_pastor_04_1",
+   "src": "v0.1.5/images/Sprite/pastor_04_1_152.png",
+   "src_size": [
+    130,
+    153
+   ],
+   "shipped": [
+    260,
+    306
+   ],
+   "bytes": 68383
+  },
+  {
+   "name": "junina_pastor_04_2",
+   "src": "v0.1.5/images/Sprite/pastor_04_2_159.png",
+   "src_size": [
+    131,
+    157
+   ],
+   "shipped": [
+    262,
+    314
+   ],
+   "bytes": 72165
+  },
+  {
+   "name": "junina_pastor_04_3",
+   "src": "v0.1.5/images/Sprite/pastor_04_3_166.png",
+   "src_size": [
+    131,
+    150
+   ],
+   "shipped": [
+    262,
+    300
+   ],
+   "bytes": 64533
+  },
+  {
+   "name": "junina_pastor_04_4",
+   "src": "v0.1.5/images/Sprite/pastor_04_4_173.png",
+   "src_size": [
+    131,
+    152
+   ],
+   "shipped": [
+    262,
+    304
+   ],
+   "bytes": 69564
+  },
+  {
+   "name": "junina_pastor_04_5",
+   "src": "v0.1.5/images/Sprite/pastor_04_5_178.png",
+   "src_size": [
+    130,
+    155
+   ],
+   "shipped": [
+    260,
+    310
+   ],
+   "bytes": 67647
+  },
+  {
+   "name": "junina_pastor_05_1",
+   "src": "v0.1.5/images/Sprite/pastor_05_1_145.png",
+   "src_size": [
+    130,
+    152
+   ],
+   "shipped": [
+    260,
+    304
+   ],
+   "bytes": 65876
+  },
+  {
+   "name": "junina_pastor_05_2",
+   "src": "v0.1.5/images/Sprite/pastor_05_2_153.png",
+   "src_size": [
+    130,
+    154
+   ],
+   "shipped": [
+    260,
+    308
+   ],
+   "bytes": 64420
+  },
+  {
+   "name": "junina_pastor_05_3",
+   "src": "v0.1.5/images/Sprite/pastor_05_3_160.png",
+   "src_size": [
+    130,
+    154
+   ],
+   "shipped": [
+    260,
+    308
+   ],
+   "bytes": 71095
+  },
+  {
+   "name": "junina_pastor_05_4",
+   "src": "v0.1.5/images/Sprite/pastor_05_4_167.png",
+   "src_size": [
+    130,
+    154
+   ],
+   "shipped": [
+    260,
+    308
+   ],
+   "bytes": 69991
+  },
+  {
+   "name": "junina_pastor_05_5",
+   "src": "v0.1.5/images/Sprite/pastor_05_5_174.png",
+   "src_size": [
+    131,
+    155
+   ],
+   "shipped": [
+    262,
+    310
+   ],
+   "bytes": 69197
+  },
+  {
+   "name": "junina_pastor_06_0",
+   "src": "v0.1.5/images/Sprite/pastor_06_0_96.png",
+   "src_size": [
+    856,
+    397
+   ],
+   "shipped": [
+    1712,
+    794
+   ],
+   "bytes": 270235
+  },
+  {
+   "name": "junina_pastor_06_1",
+   "src": "v0.1.5/images/Sprite/pastor_06_1_146.png",
+   "src_size": [
+    381,
+    513
+   ],
+   "shipped": [
+    762,
+    1026
+   ],
+   "bytes": 278014
+  },
+  {
+   "name": "junina_pastor_06_2",
+   "src": "v0.1.5/images/Sprite/pastor_06_2_154.png",
+   "src_size": [
+    381,
+    493
+   ],
+   "shipped": [
+    762,
+    986
+   ],
+   "bytes": 265063
+  },
+  {
+   "name": "junina_pastor_06_3",
+   "src": "v0.1.5/images/Sprite/pastor_06_3_161.png",
+   "src_size": [
+    381,
+    519
+   ],
+   "shipped": [
+    762,
+    1038
+   ],
+   "bytes": 277044
+  },
+  {
+   "name": "junina_ai_para_spritesheet_0",
+   "src": "v0.1.5/images/Sprite/ai_para_spritesheet_0_127.png",
+   "src_size": [
+    185,
+    131
+   ],
+   "shipped": [
+    370,
+    262
+   ],
+   "bytes": 64049
+  },
+  {
+   "name": "junina_ai_para_spritesheet_1",
+   "src": "v0.1.5/images/Sprite/ai_para_spritesheet_1_149.png",
+   "src_size": [
+    244,
+    291
+   ],
+   "shipped": [
+    488,
+    582
+   ],
+   "bytes": 157817
+  },
+  {
+   "name": "junina_ai_para_spritesheet_2",
+   "src": "v0.1.5/images/Sprite/ai_para_spritesheet_2_157.png",
+   "src_size": [
+    244,
+    289
+   ],
+   "shipped": [
+    488,
+    578
+   ],
+   "bytes": 184760
+  },
+  {
+   "name": "junina_ai_para_spritesheet_3",
+   "src": "v0.1.5/images/Sprite/ai_para_spritesheet_3_164.png",
+   "src_size": [
+    243,
+    298
+   ],
+   "shipped": [
+    486,
+    596
+   ],
+   "bytes": 171419
+  },
+  {
+   "name": "junina_ai_para_spritesheet_4",
+   "src": "v0.1.5/images/Sprite/ai_para_spritesheet_4_170.png",
+   "src_size": [
+    244,
+    289
+   ],
+   "shipped": [
+    488,
+    578
+   ],
+   "bytes": 183744
+  },
+  {
+   "name": "junina_ai_para_spritesheet_5",
+   "src": "v0.1.5/images/Sprite/ai_para_spritesheet_5_176.png",
+   "src_size": [
+    244,
+    290
+   ],
+   "shipped": [
+    488,
+    580
+   ],
+   "bytes": 163491
+  },
+  {
+   "name": "junina_pombas_0",
+   "src": "v0.1.5/images/Sprite/pombas_0_117.png",
+   "src_size": [
+    196,
+    188
+   ],
+   "shipped": [
+    392,
+    376
+   ],
+   "bytes": 118506
+  },
+  {
+   "name": "junina_pombas_10",
+   "src": "v0.1.5/images/Sprite/pombas_10_184.png",
+   "src_size": [
+    205,
+    203
+   ],
+   "shipped": [
+    410,
+    406
+   ],
+   "bytes": 112472
+  },
+  {
+   "name": "junina_pombas_11",
+   "src": "v0.1.5/images/Sprite/pombas_11_185.png",
+   "src_size": [
+    206,
+    191
+   ],
+   "shipped": [
+    412,
+    382
+   ],
+   "bytes": 120285
+  },
+  {
+   "name": "junina_pombas_12",
+   "src": "v0.1.5/images/Sprite/pombas_12_186.png",
+   "src_size": [
+    196,
+    187
+   ],
+   "shipped": [
+    392,
+    374
+   ],
+   "bytes": 117349
+  },
+  {
+   "name": "junina_pombas_13",
+   "src": "v0.1.5/images/Sprite/pombas_13_187.png",
+   "src_size": [
+    205,
+    188
+   ],
+   "shipped": [
+    410,
+    376
+   ],
+   "bytes": 136425
+  },
+  {
+   "name": "junina_pombas_14",
+   "src": "v0.1.5/images/Sprite/pombas_14_188.png",
+   "src_size": [
+    201,
+    191
+   ],
+   "shipped": [
+    402,
+    382
+   ],
+   "bytes": 145857
+  },
+  {
+   "name": "junina_pombas_15",
+   "src": "v0.1.5/images/Sprite/pombas_15_189.png",
+   "src_size": [
+    197,
+    209
+   ],
+   "shipped": [
+    394,
+    418
+   ],
+   "bytes": 132736
+  },
+  {
+   "name": "junina_pombas_16",
+   "src": "v0.1.5/images/Sprite/pombas_16_190.png",
+   "src_size": [
+    206,
+    200
+   ],
+   "shipped": [
+    412,
+    400
+   ],
+   "bytes": 118576
+  },
+  {
+   "name": "junina_pombas_17",
+   "src": "v0.1.5/images/Sprite/pombas_17_191.png",
+   "src_size": [
+    204,
+    188
+   ],
+   "shipped": [
+    408,
+    376
+   ],
+   "bytes": 124596
+  },
+  {
+   "name": "junina_pombas_1",
+   "src": "v0.1.5/images/Sprite/pombas_1_148.png",
+   "src_size": [
+    205,
+    186
+   ],
+   "shipped": [
+    410,
+    372
+   ],
+   "bytes": 135183
+  },
+  {
+   "name": "junina_pombas_2",
+   "src": "v0.1.5/images/Sprite/pombas_2_156.png",
+   "src_size": [
+    202,
+    189
+   ],
+   "shipped": [
+    404,
+    378
+   ],
+   "bytes": 146848
+  },
+  {
+   "name": "junina_pombas_3",
+   "src": "v0.1.5/images/Sprite/pombas_3_163.png",
+   "src_size": [
+    203,
+    206
+   ],
+   "shipped": [
+    406,
+    412
+   ],
+   "bytes": 133040
+  },
+  {
+   "name": "junina_pombas_4",
+   "src": "v0.1.5/images/Sprite/pombas_4_169.png",
+   "src_size": [
+    205,
+    202
+   ],
+   "shipped": [
+    410,
+    404
+   ],
+   "bytes": 120535
+  },
+  {
+   "name": "junina_pombas_6",
+   "src": "v0.1.5/images/Sprite/pombas_6_179.png",
+   "src_size": [
+    196,
+    191
+   ],
+   "shipped": [
+    392,
+    382
+   ],
+   "bytes": 108896
+  },
+  {
+   "name": "junina_pombas_7",
+   "src": "v0.1.5/images/Sprite/pombas_7_181.png",
+   "src_size": [
+    205,
+    187
+   ],
+   "shipped": [
+    410,
+    374
+   ],
+   "bytes": 129885
+  },
+  {
+   "name": "junina_pombas_8",
+   "src": "v0.1.5/images/Sprite/pombas_8_182.png",
+   "src_size": [
+    202,
+    188
+   ],
+   "shipped": [
+    404,
+    376
+   ],
+   "bytes": 140254
+  },
+  {
+   "name": "junina_pombas_9",
+   "src": "v0.1.5/images/Sprite/pombas_9_183.png",
+   "src_size": [
+    197,
+    211
+   ],
+   "shipped": [
+    394,
+    422
+   ],
+   "bytes": 129871
+  },
+  {
+   "name": "trump_bg_1",
+   "src": "v17.10.6/images/Sprite/BG_01_trump_181.png",
+   "src_size": [
+    720,
+    1280
+   ],
+   "shipped": [
+    720,
+    1280
+   ],
+   "bytes": 439736
+  },
+  {
+   "name": "trump_bg_2",
+   "src": "v17.10.6/images/Sprite/BG_02_trump_130.png",
+   "src_size": [
+    720,
+    1280
+   ],
+   "shipped": [
+    720,
+    1280
+   ],
+   "bytes": 563359
+  },
+  {
+   "name": "trump_bg_3",
+   "src": "v17.10.6/images/Sprite/BG_03_trump_153.png",
+   "src_size": [
+    720,
+    1280
+   ],
+   "shipped": [
+    720,
+    1280
+   ],
+   "bytes": 1288642
+  },
+  {
+   "name": "trump_logo_pt",
+   "src": "v17.10.6/images/Sprite/logoGame_102.png",
+   "src_size": [
+    939,
+    749
+   ],
+   "shipped": [
+    939,
+    749
+   ],
+   "bytes": 326854
+  },
+  {
+   "name": "trump_logo_en",
+   "src": "v17.10.6/images/Sprite/logoGame_104.png",
+   "src_size": [
+    939,
+    752
+   ],
+   "shipped": [
+    939,
+    752
+   ],
+   "bytes": 333486
+  },
+  {
+   "name": "trump_bandeirinhas",
+   "src": "v17.10.6/images/Sprite/badeirinhas_tela_print_141.png",
+   "src_size": [
+    576,
+    1024
+   ],
+   "shipped": [
+    576,
+    1024
+   ],
+   "bytes": 126843
+  },
+  {
+   "name": "trump_pastor_print",
+   "src": "v17.10.6/images/Sprite/pastor_134.png",
+   "src_size": [
+    190,
+    256
+   ],
+   "shipped": [
+    380,
+    512
+   ],
+   "bytes": 137910
+  },
+  {
+   "name": "trump_pastor_01_0",
+   "src": "v17.10.6/images/Sprite/pastor_01_0_137.png",
+   "src_size": [
+    573,
+    231
+   ],
+   "shipped": [
+    1146,
+    462
+   ],
+   "bytes": 147631
+  },
+  {
+   "name": "trump_pastor_01_1",
+   "src": "v17.10.6/images/Sprite/pastor_01_1_195.png",
+   "src_size": [
+    144,
+    256
+   ],
+   "shipped": [
+    288,
+    512
+   ],
+   "bytes": 96665
+  },
+  {
+   "name": "trump_pastor_01_2",
+   "src": "v17.10.6/images/Sprite/pastor_01_2_201.png",
+   "src_size": [
+    148,
+    246
+   ],
+   "shipped": [
+    296,
+    492
+   ],
+   "bytes": 97625
+  },
+  {
+   "name": "trump_pastor_01_3",
+   "src": "v17.10.6/images/Sprite/pastor_01_3_207.png",
+   "src_size": [
+    144,
+    248
+   ],
+   "shipped": [
+    288,
+    496
+   ],
+   "bytes": 81403
+  },
+  {
+   "name": "trump_pastor_01_4",
+   "src": "v17.10.6/images/Sprite/pastor_01_4_212.png",
+   "src_size": [
+    144,
+    251
+   ],
+   "shipped": [
+    288,
+    502
+   ],
+   "bytes": 76624
+  },
+  {
+   "name": "trump_pastor_02_0",
+   "src": "v17.10.6/images/Sprite/pastor_02_0_167.png",
+   "src_size": [
+    585,
+    504
+   ],
+   "shipped": [
+    1170,
+    1008
+   ],
+   "bytes": 238919
+  },
+  {
+   "name": "trump_pastor_02_1",
+   "src": "v17.10.6/images/Sprite/pastor_02_1_199.png",
+   "src_size": [
+    600,
+    517
+   ],
+   "shipped": [
+    1200,
+    1034
+   ],
+   "bytes": 242297
+  },
+  {
+   "name": "trump_pastor_02_2",
+   "src": "v17.10.6/images/Sprite/pastor_02_2_205.png",
+   "src_size": [
+    146,
+    251
+   ],
+   "shipped": [
+    292,
+    502
+   ],
+   "bytes": 68362
+  },
+  {
+   "name": "trump_pastor_02_4",
+   "src": "v17.10.6/images/Sprite/pastor_02_4_216.png",
+   "src_size": [
+    150,
+    243
+   ],
+   "shipped": [
+    300,
+    486
+   ],
+   "bytes": 65753
+  },
+  {
+   "name": "trump_pastor_02_5",
+   "src": "v17.10.6/images/Sprite/pastor_02_5_221.png",
+   "src_size": [
+    152,
+    283
+   ],
+   "shipped": [
+    304,
+    566
+   ],
+   "bytes": 98124
+  },
+  {
+   "name": "trump_pastor_02_6",
+   "src": "v17.10.6/images/Sprite/pastor_02_6_224.png",
+   "src_size": [
+    151,
+    257
+   ],
+   "shipped": [
+    302,
+    514
+   ],
+   "bytes": 88968
+  },
+  {
+   "name": "trump_pastor_03_0",
+   "src": "v17.10.6/images/Sprite/pastor_03_0_179.png",
+   "src_size": [
+    573,
+    341
+   ],
+   "shipped": [
+    1146,
+    682
+   ],
+   "bytes": 130612
+  },
+  {
+   "name": "trump_pastor_03_1",
+   "src": "v17.10.6/images/Sprite/pastor_03_1_200.png",
+   "src_size": [
+    160,
+    254
+   ],
+   "shipped": [
+    320,
+    508
+   ],
+   "bytes": 78264
+  },
+  {
+   "name": "trump_pastor_03_2",
+   "src": "v17.10.6/images/Sprite/pastor_03_2_206.png",
+   "src_size": [
+    161,
+    262
+   ],
+   "shipped": [
+    322,
+    524
+   ],
+   "bytes": 86043
+  },
+  {
+   "name": "trump_pastor_03_3",
+   "src": "v17.10.6/images/Sprite/pastor_03_3_211.png",
+   "src_size": [
+    170,
+    243
+   ],
+   "shipped": [
+    340,
+    486
+   ],
+   "bytes": 75567
+  },
+  {
+   "name": "trump_pastor_03_4",
+   "src": "v17.10.6/images/Sprite/pastor_03_4_217.png",
+   "src_size": [
+    174,
+    285
+   ],
+   "shipped": [
+    348,
+    570
+   ],
+   "bytes": 104333
+  },
+  {
+   "name": "trump_pastor_03_5",
+   "src": "v17.10.6/images/Sprite/pastor_03_5_222.png",
+   "src_size": [
+    178,
+    268
+   ],
+   "shipped": [
+    356,
+    536
+   ],
+   "bytes": 97582
+  },
+  {
+   "name": "trump_pastor_04_0",
+   "src": "v17.10.6/images/Sprite/pastor_04_0_145.png",
+   "src_size": [
+    573,
+    362
+   ],
+   "shipped": [
+    1146,
+    724
+   ],
+   "bytes": 176095
+  },
+  {
+   "name": "trump_pastor_04_1",
+   "src": "v17.10.6/images/Sprite/pastor_04_1_196.png",
+   "src_size": [
+    150,
+    247
+   ],
+   "shipped": [
+    300,
+    494
+   ],
+   "bytes": 86271
+  },
+  {
+   "name": "trump_pastor_04_2",
+   "src": "v17.10.6/images/Sprite/pastor_04_2_202.png",
+   "src_size": [
+    150,
+    255
+   ],
+   "shipped": [
+    300,
+    510
+   ],
+   "bytes": 89543
+  },
+  {
+   "name": "trump_pastor_04_3",
+   "src": "v17.10.6/images/Sprite/pastor_04_3_208.png",
+   "src_size": [
+    151,
+    241
+   ],
+   "shipped": [
+    302,
+    482
+   ],
+   "bytes": 74294
+  },
+  {
+   "name": "trump_pastor_04_4",
+   "src": "v17.10.6/images/Sprite/pastor_04_4_213.png",
+   "src_size": [
+    150,
+    249
+   ],
+   "shipped": [
+    300,
+    498
+   ],
+   "bytes": 81687
+  },
+  {
+   "name": "trump_pastor_04_5",
+   "src": "v17.10.6/images/Sprite/pastor_04_5_218.png",
+   "src_size": [
+    151,
+    257
+   ],
+   "shipped": [
+    302,
+    514
+   ],
+   "bytes": 77258
+  },
+  {
+   "name": "trump_pastor_05_0",
+   "src": "v17.10.6/images/Sprite/pastor_05_0_164.png",
+   "src_size": [
+    373,
+    270
+   ],
+   "shipped": [
+    746,
+    540
+   ],
+   "bytes": 155916
+  },
+  {
+   "name": "trump_pastor_05_1",
+   "src": "v17.10.6/images/Sprite/pastor_05_1_198.png",
+   "src_size": [
+    153,
+    244
+   ],
+   "shipped": [
+    306,
+    488
+   ],
+   "bytes": 76325
+  },
+  {
+   "name": "trump_pastor_05_2",
+   "src": "v17.10.6/images/Sprite/pastor_05_2_204.png",
+   "src_size": [
+    153,
+    255
+   ],
+   "shipped": [
+    306,
+    510
+   ],
+   "bytes": 77932
+  },
+  {
+   "name": "trump_pastor_05_3",
+   "src": "v17.10.6/images/Sprite/pastor_05_3_210.png",
+   "src_size": [
+    153,
+    252
+   ],
+   "shipped": [
+    306,
+    504
+   ],
+   "bytes": 92101
+  },
+  {
+   "name": "trump_pastor_05_4",
+   "src": "v17.10.6/images/Sprite/pastor_05_4_215.png",
+   "src_size": [
+    154,
+    247
+   ],
+   "shipped": [
+    308,
+    494
+   ],
+   "bytes": 85209
+  },
+  {
+   "name": "trump_pastor_05_5",
+   "src": "v17.10.6/images/Sprite/pastor_05_5_220.png",
+   "src_size": [
+    153,
+    252
+   ],
+   "shipped": [
+    306,
+    504
+   ],
+   "bytes": 81328
+  },
+  {
+   "name": "trump_Donald_treta_080001",
+   "src": "v17.10.6/images/Sprite/Donald_treta_080001_190.png",
+   "src_size": [
+    268,
+    400
+   ],
+   "shipped": [
+    536,
+    800
+   ],
+   "bytes": 197113
+  },
+  {
+   "name": "trump_Donald_treta_080007",
+   "src": "v17.10.6/images/Sprite/Donald_treta_080007_188.png",
+   "src_size": [
+    268,
+    400
+   ],
+   "shipped": [
+    536,
+    800
+   ],
+   "bytes": 195836
+  },
+  {
+   "name": "trump_Donald_treta_080014",
+   "src": "v17.10.6/images/Sprite/Donald_treta_080014_165.png",
+   "src_size": [
+    268,
+    400
+   ],
+   "shipped": [
+    536,
+    800
+   ],
+   "bytes": 193182
+  },
+  {
+   "name": "trump_Donald_treta_080016",
+   "src": "v17.10.6/images/Sprite/Donald_treta_080016_189.png",
+   "src_size": [
+    268,
+    400
+   ],
+   "shipped": [
+    536,
+    800
+   ],
+   "bytes": 194514
+  },
+  {
+   "name": "trump_Donald_treta_080044",
+   "src": "v17.10.6/images/Sprite/Donald_treta_080044_187.png",
+   "src_size": [
+    168,
+    251
+   ],
+   "shipped": [
+    336,
+    502
+   ],
+   "bytes": 96887
+  },
+  {
+   "name": "trump_Donald_treta_080046",
+   "src": "v17.10.6/images/Sprite/Donald_treta_080046_169.png",
+   "src_size": [
+    234,
+    230
+   ],
+   "shipped": [
+    468,
+    460
+   ],
+   "bytes": 62465
+  },
+  {
+   "name": "trump_Donald_treta_080053",
+   "src": "v17.10.6/images/Sprite/Donald_treta_080053_138.png",
+   "src_size": [
+    250,
+    238
+   ],
+   "shipped": [
+    500,
+    476
+   ],
+   "bytes": 120238
+  },
+  {
+   "name": "trump_Donald_treta_080055",
+   "src": "v17.10.6/images/Sprite/Donald_treta_080055_186.png",
+   "src_size": [
+    204,
+    110
+   ],
+   "shipped": [
+    408,
+    220
+   ],
+   "bytes": 86278
+  },
+  {
+   "name": "trump_Donald_treta_chitus",
+   "src": "v17.10.6/images/Sprite/Donald_treta_chitus_126.png",
+   "src_size": [
+    268,
+    400
+   ],
+   "shipped": [
+    536,
+    800
+   ],
+   "bytes": 201445
+  },
+  {
+   "name": "trump_Kin0001",
+   "src": "v17.10.6/images/Sprite/Kin0001_128.png",
+   "src_size": [
+    295,
+    430
+   ],
+   "shipped": [
+    590,
+    860
+   ],
+   "bytes": 161112
+  },
+  {
+   "name": "trump_Kin0002",
+   "src": "v17.10.6/images/Sprite/Kin0002_185.png",
+   "src_size": [
+    295,
+    430
+   ],
+   "shipped": [
+    590,
+    860
+   ],
+   "bytes": 162958
+  },
+  {
+   "name": "trump_Kin0003",
+   "src": "v17.10.6/images/Sprite/Kin0003_192.png",
+   "src_size": [
+    295,
+    430
+   ],
+   "shipped": [
+    590,
+    860
+   ],
+   "bytes": 164292
+  },
+  {
+   "name": "trump_Kin0004",
+   "src": "v17.10.6/images/Sprite/Kin0004_194.png",
+   "src_size": [
+    295,
+    430
+   ],
+   "shipped": [
+    590,
+    860
+   ],
+   "bytes": 164292
+  },
+  {
+   "name": "trump_Kin0005",
+   "src": "v17.10.6/images/Sprite/Kin0005_148.png",
+   "src_size": [
+    295,
+    430
+   ],
+   "shipped": [
+    590,
+    860
+   ],
+   "bytes": 158842
+  },
+  {
+   "name": "trump_missil",
+   "src": "v17.10.6/images/Sprite/missil_147.png",
+   "src_size": [
+    557,
+    198
+   ],
+   "shipped": [
+    1024,
+    364
+   ],
+   "bytes": 127797
+  },
+  {
+   "name": "trump_pombas_trump_0",
+   "src": "v17.10.6/images/Sprite/pombas_trump_0_146.png",
+   "src_size": [
+    325,
+    357
+   ],
+   "shipped": [
+    650,
+    714
+   ],
+   "bytes": 209738
+  },
+  {
+   "name": "trump_pombas_trump_10",
+   "src": "v17.10.6/images/Sprite/pombas_trump_10_228.png",
+   "src_size": [
+    350,
+    349
+   ],
+   "shipped": [
+    700,
+    698
+   ],
+   "bytes": 257026
+  },
+  {
+   "name": "trump_pombas_trump_11",
+   "src": "v17.10.6/images/Sprite/pombas_trump_11_229.png",
+   "src_size": [
+    341,
+    339
+   ],
+   "shipped": [
+    682,
+    678
+   ],
+   "bytes": 249597
+  },
+  {
+   "name": "trump_pombas_trump_12",
+   "src": "v17.10.6/images/Sprite/pombas_trump_12_230.png",
+   "src_size": [
+    341,
+    345
+   ],
+   "shipped": [
+    682,
+    690
+   ],
+   "bytes": 219237
+  },
+  {
+   "name": "trump_pombas_trump_13",
+   "src": "v17.10.6/images/Sprite/pombas_trump_13_231.png",
+   "src_size": [
+    361,
+    339
+   ],
+   "shipped": [
+    722,
+    678
+   ],
+   "bytes": 267135
+  },
+  {
+   "name": "trump_pombas_trump_14",
+   "src": "v17.10.6/images/Sprite/pombas_trump_14_232.png",
+   "src_size": [
+    378,
+    339
+   ],
+   "shipped": [
+    756,
+    678
+   ],
+   "bytes": 271387
+  },
+  {
+   "name": "trump_pombas_trump_15",
+   "src": "v17.10.6/images/Sprite/pombas_trump_15_233.png",
+   "src_size": [
+    320,
+    344
+   ],
+   "shipped": [
+    640,
+    688
+   ],
+   "bytes": 243660
+  },
+  {
+   "name": "trump_pombas_trump_16",
+   "src": "v17.10.6/images/Sprite/pombas_trump_16_234.png",
+   "src_size": [
+    370,
+    339
+   ],
+   "shipped": [
+    740,
+    678
+   ],
+   "bytes": 247399
+  },
+  {
+   "name": "trump_pombas_trump_17",
+   "src": "v17.10.6/images/Sprite/pombas_trump_17_235.png",
+   "src_size": [
+    349,
+    339
+   ],
+   "shipped": [
+    698,
+    678
+   ],
+   "bytes": 249184
+  },
+  {
+   "name": "trump_pombas_trump_1",
+   "src": "v17.10.6/images/Sprite/pombas_trump_1_197.png",
+   "src_size": [
+    350,
+    340
+   ],
+   "shipped": [
+    700,
+    680
+   ],
+   "bytes": 269625
+  },
+  {
+   "name": "trump_pombas_trump_2",
+   "src": "v17.10.6/images/Sprite/pombas_trump_2_203.png",
+   "src_size": [
+    346,
+    340
+   ],
+   "shipped": [
+    692,
+    680
+   ],
+   "bytes": 276545
+  },
+  {
+   "name": "trump_pombas_trump_3",
+   "src": "v17.10.6/images/Sprite/pombas_trump_3_209.png",
+   "src_size": [
+    342,
+    339
+   ],
+   "shipped": [
+    684,
+    678
+   ],
+   "bytes": 252339
+  },
+  {
+   "name": "trump_pombas_trump_4",
+   "src": "v17.10.6/images/Sprite/pombas_trump_4_214.png",
+   "src_size": [
+    345,
+    341
+   ],
+   "shipped": [
+    690,
+    682
+   ],
+   "bytes": 247026
+  },
+  {
+   "name": "trump_pombas_trump_5",
+   "src": "v17.10.6/images/Sprite/pombas_trump_5_219.png",
+   "src_size": [
+    345,
+    340
+   ],
+   "shipped": [
+    690,
+    680
+   ],
+   "bytes": 249727
+  },
+  {
+   "name": "trump_pombas_trump_6",
+   "src": "v17.10.6/images/Sprite/pombas_trump_6_223.png",
+   "src_size": [
+    386,
+    340
+   ],
+   "shipped": [
+    772,
+    680
+   ],
+   "bytes": 230268
+  },
+  {
+   "name": "trump_pombas_trump_7",
+   "src": "v17.10.6/images/Sprite/pombas_trump_7_225.png",
+   "src_size": [
+    369,
+    339
+   ],
+   "shipped": [
+    738,
+    678
+   ],
+   "bytes": 285890
+  },
+  {
+   "name": "trump_pombas_trump_8",
+   "src": "v17.10.6/images/Sprite/pombas_trump_8_226.png",
+   "src_size": [
+    410,
+    340
+   ],
+   "shipped": [
+    820,
+    680
+   ],
+   "bytes": 300735
+  },
+  {
+   "name": "trump_pombas_trump_9",
+   "src": "v17.10.6/images/Sprite/pombas_trump_9_227.png",
+   "src_size": [
+    395,
+    339
+   ],
+   "shipped": [
+    790,
+    678
+   ],
+   "bytes": 264868
+  },
+  {
+   "name": "trump_pombas_0",
+   "src": "v17.10.6/images/Sprite/pombas_0_158.png",
+   "src_size": [
+    196,
+    188
+   ],
+   "shipped": [
+    392,
+    376
+   ],
+   "bytes": 119486
+  },
+  {
+   "name": "icon_junina",
+   "src": "v0.1.5/res/drawable-xxxhdpi-v4/app_icon.png",
+   "src_size": [
+    192,
+    192
+   ],
+   "shipped": [
+    512,
+    512
+   ],
+   "bytes": 291948
+  },
+  {
+   "name": "icon_trump",
+   "src": "v17.10.6/res/drawable-xxxhdpi-v4/app_icon.png",
+   "src_size": [
+    192,
+    192
+   ],
+   "shipped": [
+    512,
+    512
+   ],
+   "bytes": 280820
+  }
+ ],
+ "audio": [
+  {
+   "name": "musica_junina",
+   "src": "v0.1.5/audio/Torre_FestaJunina_11_Torre_FestaJunina.wav",
+   "bytes": 1631756
+  },
+  {
+   "name": "musica_trump",
+   "src": "v17.10.6/audio/Run_Amok_15_Run_Amok.wav",
+   "bytes": 1637190
+  },
+  {
+   "name": "logo",
+   "src": "v17.10.6/audio/Logo__online-audio-converter.com___2__13_Logo__online-audio-converter.com___2_.wav",
+   "bytes": 19480
+  },
+  {
+   "name": "botao",
+   "src": "v17.10.6/audio/Som_botaoPressed_103_Som_botaoPressed.wav",
+   "bytes": 2239
+  },
+  {
+   "name": "cubo_a",
+   "src": "v17.10.6/audio/SomDinheiro_104_SomDinheiro.wav",
+   "bytes": 6941
+  },
+  {
+   "name": "cubo_b",
+   "src": "v17.10.6/audio/SomDinheiro2_108_SomDinheiro2.wav",
+   "bytes": 6941
+  },
+  {
+   "name": "perfect",
+   "src": "v17.10.6/audio/CASH-IN-SFX-1_107_CASH-IN-SFX-1.wav",
+   "bytes": 16461
+  },
+  {
+   "name": "recorde",
+   "src": "v17.10.6/audio/014-Rojao_13_Tiros_102_014-Rojao_13_Tiros.wav",
+   "bytes": 75904
+  },
+  {
+   "name": "multidao",
+   "src": "v17.10.6/audio/Multidao_97_Multidao.wav",
+   "bytes": 27943
+  },
+  {
+   "name": "risada1",
+   "src": "v17.10.6/audio/risada_play_001_98_risada_play_001.wav",
+   "bytes": 27943
+  },
+  {
+   "name": "risada2",
+   "src": "v17.10.6/audio/risada_play_002_106_risada_play_002.wav",
+   "bytes": 27943
+  },
+  {
+   "name": "intro_trump",
+   "src": "v17.10.6/audio/introJogo_76_introJogo.wav",
+   "bytes": 83635
+  },
+  {
+   "name": "intro_junina",
+   "src": "v0.1.5/audio-hash/introJogo_c5909229_introJogo.wav",
+   "bytes": 62111
+  },
+  {
+   "name": "junina_cobra",
+   "src": "v0.1.5/audio/001-Olha_a_Cobra_69_001-Olha_a_Cobra.wav",
+   "bytes": 28570
+  },
+  {
+   "name": "junina_onde",
+   "src": "v0.1.5/audio/002-Ai_Onde_78_002-Ai_Onde.wav",
+   "bytes": 36407
+  },
+  {
+   "name": "junina_mentira",
+   "src": "v0.1.5/audio/003-E_de_mentira_79_003-E_de_mentira.wav",
+   "bytes": 31705
+  },
+  {
+   "name": "junina_para",
+   "src": "v0.1.5/audio/004-Ai_Para_64_004-Ai_Para.wav",
+   "bytes": 31705
+  },
+  {
+   "name": "puppago1",
+   "src": "v17.10.6/audio/puppago1_53_puppago1.wav",
+   "bytes": 39228
+  },
+  {
+   "name": "puppago2",
+   "src": "v17.10.6/audio/puppago2_57_puppago2.wav",
+   "bytes": 95653
+  },
+  {
+   "name": "pupvideo1",
+   "src": "v17.10.6/audio/pupvideo1_24_pupvideo1.wav",
+   "bytes": 48005
+  },
+  {
+   "name": "pupvideo2",
+   "src": "v17.10.6/audio/pupvideo2_89_pupvideo2.wav",
+   "bytes": 52394
+  },
+  {
+   "name": "quadrinho1",
+   "src": "v17.10.6/audio/som_quadrinho_01_12_som_quadrinho_01.wav",
+   "bytes": 30765
+  },
+  {
+   "name": "quadrinho2",
+   "src": "v17.10.6/audio/som_quadrinho_02_14_som_quadrinho_02.wav",
+   "bytes": 37974
+  },
+  {
+   "name": "quadrinho3",
+   "src": "v17.10.6/audio/som_quadrinho_03_17_som_quadrinho_03.wav",
+   "bytes": 33899
+  },
+  {
+   "name": "quadrinho4",
+   "src": "v17.10.6/audio/som_quadrinho_04_16_som_quadrinho_04.wav",
+   "bytes": 58977
+  },
+  {
+   "name": "voz_pastor_1_1",
+   "src": "v17.10.6/audio/Pastor_1_1_90_Pastor_1_1.wav",
+   "bytes": 37661
+  },
+  {
+   "name": "voz_pastor_1_2",
+   "src": "v17.10.6/audio/Pastor_1_2_58_Pastor_1_2.wav",
+   "bytes": 34526
+  },
+  {
+   "name": "voz_pastor_1_3",
+   "src": "v17.10.6/audio/Pastor_1_3_23_Pastor_1_3.wav",
+   "bytes": 43930
+  },
+  {
+   "name": "voz_pastor_1_4",
+   "src": "v17.10.6/audio/Pastor_1_4_54_Pastor_1_4.wav",
+   "bytes": 38601
+  },
+  {
+   "name": "voz_pastor_1_5",
+   "src": "v17.10.6/audio/Pastor_1_5_39_Pastor_1_5.wav",
+   "bytes": 35780
+  },
+  {
+   "name": "voz_pastor_2_1",
+   "src": "v17.10.6/audio/Pastor_2_1_45_Pastor_2_1.wav",
+   "bytes": 70889
+  },
+  {
+   "name": "voz_pastor_2_2",
+   "src": "v17.10.6/audio/Pastor_2_2_38_Pastor_2_2.wav",
+   "bytes": 35153
+  },
+  {
+   "name": "voz_pastor_2_3",
+   "src": "v17.10.6/audio/Pastor_2_3_32_Pastor_2_3.wav",
+   "bytes": 17912
+  },
+  {
+   "name": "voz_pastor_3_1",
+   "src": "v17.10.6/audio/Pastor_3_1_56_Pastor_3_1.wav",
+   "bytes": 41109
+  },
+  {
+   "name": "voz_pastor_3_2",
+   "src": "v17.10.6/audio/Pastor_3_2_34_Pastor_3_2.wav",
+   "bytes": 31391
+  },
+  {
+   "name": "voz_pastor_4_1",
+   "src": "v17.10.6/audio/Pastor_4_1_93_Pastor_4_1.wav",
+   "bytes": 26689
+  },
+  {
+   "name": "voz_pastor_4_2",
+   "src": "v17.10.6/audio/Pastor_4_2_82_Pastor_4_2.wav",
+   "bytes": 43617
+  },
+  {
+   "name": "voz_pastor_4_3",
+   "src": "v17.10.6/audio/Pastor_4_3_80_Pastor_4_3.wav",
+   "bytes": 51140
+  },
+  {
+   "name": "voz_pastor_5_1",
+   "src": "v17.10.6/audio/Pastor_5_1_60_Pastor_5_1.wav",
+   "bytes": 32018
+  },
+  {
+   "name": "voz_pastor_5_2",
+   "src": "v17.10.6/audio/Pastor_5_2_37_Pastor_5_2.wav",
+   "bytes": 43930
+  },
+  {
+   "name": "voz_pastor_6_1",
+   "src": "v17.10.6/audio/Pastor_6_1_25_Pastor_6_1.wav",
+   "bytes": 37034
+  },
+  {
+   "name": "voz_pastor_6_2",
+   "src": "v17.10.6/audio/Pastor_6_2_62_Pastor_6_2.wav",
+   "bytes": 41109
+  },
+  {
+   "name": "voz_junina_01-1",
+   "src": "v0.1.5/audio-hash/pastor01-1_ed050a4c_pastor01-1.wav",
+   "bytes": 30765
+  },
+  {
+   "name": "voz_junina_01-2",
+   "src": "v0.1.5/audio-hash/pastor01-2_d2f21af4_pastor01-2.wav",
+   "bytes": 46438
+  },
+  {
+   "name": "voz_junina_02-1",
+   "src": "v0.1.5/audio-hash/pastor02-1_857be9eb_pastor02-1.wav",
+   "bytes": 32332
+  },
+  {
+   "name": "voz_junina_02-2",
+   "src": "v0.1.5/audio-hash/pastor02-2_51853409_pastor02-2.wav",
+   "bytes": 39542
+  },
+  {
+   "name": "voz_junina_03-1",
+   "src": "v0.1.5/audio-hash/pastor03-1_a9d8aa6c_pastor03-1.wav",
+   "bytes": 42363
+  },
+  {
+   "name": "voz_junina_03-2",
+   "src": "v0.1.5/audio-hash/pastor03-2_c7e0f1da_pastor03-2.wav",
+   "bytes": 40482
+  },
+  {
+   "name": "voz_junina_04-1",
+   "src": "v0.1.5/audio-hash/pastor04-1_19877696_pastor04-1.wav",
+   "bytes": 51454
+  },
+  {
+   "name": "voz_junina_04-2",
+   "src": "v0.1.5/audio-hash/pastor04-2_2c8155fa_pastor04-2.wav",
+   "bytes": 39542
+  },
+  {
+   "name": "voz_junina_05-1",
+   "src": "v0.1.5/audio-hash/pastor05-1_2a59b7dd_pastor05-1.wav",
+   "bytes": 39542
+  },
+  {
+   "name": "voz_junina_05-2",
+   "src": "v0.1.5/audio-hash/pastor05-2_40462139_pastor05-2.wav",
+   "bytes": 70262
+  },
+  {
+   "name": "voz_trump_pastor_1",
+   "src": "v17.10.6/audio/Trump_Pastor_1_61_Trump_Pastor_1.wav",
+   "bytes": 139642
+  },
+  {
+   "name": "voz_trump_pastor_2",
+   "src": "v17.10.6/audio/Trump_Pastor_2_74_Trump_Pastor_2.wav",
+   "bytes": 88651
+  },
+  {
+   "name": "voz_trump_pastor_4",
+   "src": "v17.10.6/audio/Trump_Pastor_4_64_Trump_Pastor_4.wav",
+   "bytes": 88651
+  },
+  {
+   "name": "voz_trump_pastor_6",
+   "src": "v17.10.6/audio/Trump_Pastor_6_52_Trump_Pastor_6.wav",
+   "bytes": 43511
+  },
+  {
+   "name": "voz_trump_pastor_7",
+   "src": "v17.10.6/audio/Trump_Pastor_7_41_Trump_Pastor_7.wav",
+   "bytes": 66917
+  },
+  {
+   "name": "voz_trump_trump_3_1",
+   "src": "v17.10.6/audio/Trump_Trump_3_1_78_Trump_Trump_3_1.wav",
+   "bytes": 109549
+  },
+  {
+   "name": "voz_trump_trump_5",
+   "src": "v17.10.6/audio/Trump_Trump_5_59_Trump_Trump_5.wav",
+   "bytes": 74022
+  },
+  {
+   "name": "voz_trump_kim_3_2",
+   "src": "v17.10.6/audio/Trump_Kim_3_2_43_Trump_Kim_3_2.wav",
+   "bytes": 27629
+  },
+  {
+   "name": "voz_trump_kim_8",
+   "src": "v17.10.6/audio/Trump_Kim_8_84_Trump_Kim_8.wav",
+   "bytes": 62319
+  },
+  {
+   "name": "voz_trump_kim_9",
+   "src": "v17.10.6/audio/Trump_Kim_9_22_Trump_Kim_9.wav",
+   "bytes": 62319
+  }
+ ],
+ "img_bytes": 34465696,
+ "audio_bytes": 6010190,
+ "decoded_mb": 276.5
+}

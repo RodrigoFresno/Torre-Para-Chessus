@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Torre para Chessus">
+<meta name="theme-color" content="#000000">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/img/icon_rodrigo_180.png?v=2">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/img/icon_rodrigo_512.png?v=2">
+<link rel="icon" type="image/png" sizes="1024x1024" href="assets/img/icon_rodrigo_1024.png?v=2">
+<title>Torre para Chessus</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:var(--app-h,100dvh);min-height:var(--app-h,100dvh);overflow:hidden;background:#000}
+body{font-family:"Arial Black",Arial,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none;overscroll-behavior:none}
+html.full-glass,html.full-glass body{height:var(--app-h,100dvh);min-height:var(--app-h,100dvh)}
+#stage{position:fixed;left:50%;top:0;transform:translateX(-50%);height:100dvh;width:min(100vw,560px);overflow:hidden;background:#000}
+html.full-glass #stage{height:var(--app-h,100dvh);min-height:var(--app-h,100dvh);width:min(var(--app-w,100vw),560px)}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="cv" width="780" height="1688"></canvas></div>
+<script>
+'use strict';
+/* Torre para Chessus — recriação fiel dos APKs 0.1.5 (Festa Junina) e
+   17.10.6 (Donald Money), unidos: tocar na logo do menu troca o tema.
+   Continue sempre grátis e ilimitado (ordem do Rodrigo). Sem anúncios/IAP.
+   Constantes do IL/cena originais: ver ../work/LOGICA.md */
+const W=390,cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+let H=844,TOPFLOOR=47; // H = altura de design: 844 exato no iPhone 16e (390x844)
+/* Preset Rodrigo (aprovado 2026-12-30, refs iMilk/iForce): black-translucent +
+   viewport-fit=cover; palco na altura FISICA (window.screen) ancorado no topo
+   fisico, sem translate; html/body destravados pra pintar ate o fundo do vidro;
+   piso de topo de 47px independente de env(); rodape rente ao vidro.
+   Guard de preview embutido: dentro do Space o palco e o frame inteiro. */
+function fitStage(){
+ const standalone=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+ let embedded=false;try{embedded=window.self!==window.top}catch(e){embedded=true}
+ const physW=Math.min(window.screen.width||0,window.screen.height||0);
+ const physH=Math.max(window.screen.width||0,window.screen.height||0);
+ const fullGlass=standalone&&!embedded&&physW>0&&physW<=520&&physH>physW;
+ if(fullGlass){document.documentElement.classList.add('full-glass');
+  document.documentElement.style.setProperty('--app-h',physH+'px');
+  document.documentElement.style.setProperty('--app-w',physW+'px');
+  TOPFLOOR=Math.max(47,physH-window.innerHeight);
+ }else{document.documentElement.classList.remove('full-glass');
+  document.documentElement.style.removeProperty('--app-h');
+  document.documentElement.style.removeProperty('--app-w');
+  TOPFLOOR=47}
+ const r=document.getElementById('stage').getBoundingClientRect();
+ if(!r.width||!r.height)return;
+ H=clamp(W*r.height/r.width,560,920);
+ const dpr=Math.min(window.devicePixelRatio||1,2.5);
+ cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);
+ ctx.setTransform(cv.width/W,0,0,cv.height/H,0,0);
+ ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+}
+addEventListener('resize',fitStage);
+addEventListener('orientationchange',()=>setTimeout(fitStage,120));
+setTimeout(fitStage,300);setTimeout(fitStage,1000);
+const qs=new URLSearchParams(location.search);
+let seed=qs.has('seed')?+qs.get('seed'):Date.now()%100000;
+function rnd(){seed=(seed*1103515245+12345)%2147483648;return seed/2147483648}
+function rr(a,b){return a+rnd()*(b-a)} function ri(a,b){return Math.floor(rr(a,b+1))}
+function pick(a){return a[Math.floor(rnd()*a.length)]}
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t;
+const easeIO=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+
+/* ---------- persistência ---------- */
+const store={get(k,d){try{const v=localStorage.getItem('tpc_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+ set(k,v){try{localStorage.setItem('tpc_'+k,JSON.stringify(v))}catch(e){}}};
+let theme=qs.get('theme')||store.get('theme','junina'); if(theme!=='trump')theme='junina';
+let lang=store.get('lang','pt'), muted=store.get('mute',false);
+let best=store.get('best',0), scores=store.get('scores',[]);
+let counters=store.get('counters',{jogadas:0,jogos:0,perfect:0,videos:0,compras:0,continues:0});
+let noAds=store.get('noads',false);
+function saveCounters(){store.set('counters',counters)}
+
+/* ---------- imagens (HD, lazy por tema/faixa) ---------- */
+const imgCache={};
+function img(name){let e=imgCache[name];if(e)return e;
+ e={ready:false,el:new Image()};imgCache[name]=e;
+ e.el.onload=()=>{e.ready=true};e.el.src='assets/img/'+name+'.webp';return e}
+function drawImg(name,x,y,w,h,alpha){const e=img(name);if(!e.ready)return false;
+ ctx.save();if(alpha!=null)ctx.globalAlpha=alpha;ctx.drawImage(e.el,x,y,w,h);ctx.restore();return true}
+function drawImgC(name,cx,cy,w,h,alpha){return drawImg(name,cx-w/2,cy-h/2,w,h,alpha)}
+function cover(name,alpha){const e=img(name);if(!e.ready)return;
+ const s=Math.max(W/e.el.width,H/e.el.height),w=e.el.width*s,h=e.el.height*s;
+ ctx.save();if(alpha!=null)ctx.globalAlpha=alpha;ctx.drawImage(e.el,(W-w)/2,(H-h)/2,w,h);ctx.restore()}
+const THEME={
+ junina:{bg:['junina_bg_1','junina_bg_2','junina_bg_3'],logoPt:'junina_logo_pt',logoEn:'junina_logo_en',
+  music:'musica_junina',intro:'intro_junina',pastorEvery:10,
+  pombas:[0,1,2,3,4,6,7,8,9,10,11,12,13,14,15,16,17].map(i=>'junina_pombas_'+i)},
+ trump:{bg:['trump_bg_1','trump_bg_2','trump_bg_3'],logoPt:'trump_logo_pt',logoEn:'trump_logo_en',
+  music:'musica_trump',intro:'intro_trump',pastorEvery:5,
+  pombas:Array.from({length:18},(_,i)=>'trump_pombas_trump_'+i)}};
+function logoName(){return lang==='pt'?THEME[theme].logoPt:THEME[theme].logoEn}
+function preloadMenu(){['multidao','chessus_menu','godray','btn_play','btn_ranking','btn_conquistas',
+ 'btn_dizimo','btn_som_on','btn_som_off','btn_info','btn_share','btn_rate','btn_premios_pt',
+ 'btn_idioma_br','btn_idioma_us','nuvem_baixo','nuvem_topo'].forEach(img);
+ THEME[theme].bg.forEach(img);img(logoName());
+ img(theme==='junina'?'junina_pastor_print':'trump_Donald_treta_080001');
+ if(theme==='trump')img('trump_Kin0001');}
+
+/* ---------- áudio: UM dono por canal (música/voz/sfx), token de geração ----------
+   Correção 2027-01-01 (sons empilhados no iPhone): antes cada sfx/voz criava uma
+   fonte nova sem parar a anterior, a música começava já no splash sob os
+   quadrinhos, o toggle tocava sting+intro juntos, a intro seguia sob a risada
+   do play, sequências (ai-para/Trump+Kim) disparavam por setTimeout mesmo após
+   trocar de tela, e sons atrasados no download/decode estouravam todos juntos
+   quando ficavam prontos. Agora: 1 música, 1 voz e 1 sfx por vez (o novo para
+   o anterior do canal), música abaixa sob a voz, toda troca de tela/tema
+   invalida o que estava agendado (geração) e sfx atrasado >1,8s é descartado. */
+let AC=null;const bufCache={},bufPending={};
+let voiceSrc=null,sfxSrc=null,voiceName='',sfxName='',voiceEndsAt=0,unlocked=false;
+let audioGen=0,musicWanted=true,introPending=false; // musica do tema toca desde a entrada (audioManagerBase.Start no level0)
+const MUSIC_VOL=.418,DUCK_VOL=.13;
+const musicEl=new Audio();musicEl.loop=true;musicEl.volume=MUSIC_VOL;musicEl.preload='auto';
+const audioLog=[];
+function alog(ev,name){audioLog.push({t:Math.round(performance.now()),ev,name,gen:audioGen});
+ if(audioLog.length>400)audioLog.shift()}
+function voiceBusy(){return !!(AC&&voiceSrc&&AC.currentTime<voiceEndsAt)}
+function duckMusic(){musicEl.volume=voiceBusy()?DUCK_VOL:MUSIC_VOL}
+function stopSrc(src){if(src){try{src.stop()}catch(e){}}}
+function stopVoice(){if(voiceSrc)alog('voice-stop',voiceName);stopSrc(voiceSrc);voiceSrc=null;voiceName='';voiceEndsAt=0;duckMusic()}
+function stopSfx(){if(sfxSrc)alog('sfx-stop',sfxName);stopSrc(sfxSrc);sfxSrc=null;sfxName=''}
+function invalidateAudio(){audioGen++;stopVoice();stopSfx();alog('invalidate','')}
+function initAudioCtx(){ // cria suspenso no boot so pra decodificar antes do toque
+ if(AC)return;
+ try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}
+ preloadCore()}
+function unlockAudio(){
+ initAudioCtx();unlocked=true;
+ if(AC&&AC.state!=='running')AC.resume();
+ preloadCore();startMusic(); // elemento nativo, desmutado, dentro do gesto
+ if(introPending){introPending=false;voice(THEME[theme].intro)}
+}
+/* Tela preta de primeiro toque (ordem do Rodrigo, 2027-01-01): o iPhone exige
+   um toque pra liberar o audio; sem ele a entrada rodava muda e as vozes
+   entravam no meio/baguncadas. Na abertura fria NADA comeca: tela preta
+   esperando, so pre-carregando/decodificando em silencio. O toque que solta
+   o dedo (pointerup/touchend) destrava o audio e larga a entrada do zero,
+   sincronizada. Esse toque nao pula a entrada nem faz outra acao. */
+function startFromBlack(){if(tela!=='preto')return;
+ tela='entrada';entradaT=0;entradaSkipT=null;entradaFired=new Set();
+ alog('black-tap','');unlockAudio()}
+function preloadMusicFile(){ // baixa a musica do tema sem tocar nada
+ const src='assets/audio/'+THEME[theme].music+'.mp3';
+ if(!musicEl.src.endsWith(src)){musicEl.src=src;musicEl.load()}}
+function preloadCore(){if(!AC)return;
+ const core=['botao','cubo_a','cubo_b','perfect','risada1','risada2','multidao',
+  'quadrinho1','quadrinho2','quadrinho3','quadrinho4',THEME[theme].intro];
+ core.reduce((p,n)=>p.then(()=>buffer(n).catch(()=>{})),Promise.resolve())}
+function startMusic(){musicWanted=true;if(muted||!unlocked)return;
+ const src='assets/audio/'+THEME[theme].music+'.mp3';
+ if(!musicEl.src.endsWith(src)){musicEl.pause();musicEl.src=src;musicEl.load();
+  alog('music-src',THEME[theme].music)}
+ duckMusic();musicEl.play().then(()=>alog('music-play',THEME[theme].music)).catch(()=>{})}
+function stopMusic(){musicEl.pause();alog('music-pause','')}
+function buffer(name){if(bufCache[name])return Promise.resolve(bufCache[name]);
+ if(bufPending[name])return bufPending[name];
+ bufPending[name]=(async()=>{const r=await fetch('assets/audio/'+name+'.mp3');
+  const b=await AC.decodeAudioData(await r.arrayBuffer());
+  bufCache[name]=b;delete bufPending[name];return b})();
+ return bufPending[name]}
+async function playClip(name,kind,vol,offset){
+ if(muted||!AC)return 0;
+ const gen=audioGen,t0=performance.now();
+ try{const b=await buffer(name);
+  if(gen!==audioGen||muted)return 0;              // tela/tema trocou: descarta
+  if(kind==='sfx'&&performance.now()-t0>1800)return 0; // atrasado: nada de rajada
+  if(kind==='voice')stopVoice();else stopSfx();   // um por canal
+  const s=AC.createBufferSource(),g=AC.createGain();
+  s.buffer=b;g.gain.value=vol==null?1:vol;
+  s.connect(g).connect(AC.destination);
+  s.onended=()=>{alog(kind+'-end',name);
+   if(kind==='voice'&&voiceSrc===s){voiceSrc=null;voiceEndsAt=0;duckMusic()}
+   if(kind==='sfx'&&sfxSrc===s)sfxSrc=null};
+  s.start(0,offset||0);alog(kind+'-start',name);
+  if(kind==='voice'){voiceSrc=s;voiceName=name;voiceEndsAt=AC.currentTime+b.duration-(offset||0);duckMusic()}
+  else{sfxSrc=s;sfxName=name}
+  return b.duration}catch(e){return 0}}
+function sfx(name,vol){return playClip(name,'sfx',vol)}
+function voice(name,offset){return playClip(name,'voice',1,offset)}
+function enterMenu(withIntro){tela='menu';menuT=0;preloadMenu();musicWanted=true;
+ if(!unlocked){introPending=!!withIntro;return}
+ startMusic();if(withIntro)voice(THEME[theme].intro)}
+
+/* ---------- estado ---------- */
+let tela=qs.get('screen')||'preto'; if(tela==='splash'||tela==='comics')tela='entrada'; // preto|entrada|menu|game
+let panel=null; // ranking|conquistas|dizimo|info
+let entradaT=0,entradaSkipT=null,entradaFired=new Set(),menuT=0,godrayA=0;
+let hits=[];function hit(x,y,w,h,fn){hits.push({x,y,w,h,fn})}
+function text(t,x,y,size,color,align,stroke){ctx.save();ctx.font='900 '+size+'px "Arial Black",Arial';
+ ctx.textAlign=align||'center';ctx.textBaseline='middle';
+ if(stroke!==false){ctx.lineWidth=Math.max(3,size/7);ctx.strokeStyle='rgba(20,10,0,.85)';
+  ctx.lineJoin='round';ctx.strokeText(t,x,y)}
+ ctx.fillStyle=color||'#fff';ctx.fillText(t,x,y);ctx.restore()}
+const T={pt:{recorde:'Recorde: ',gratis:'gratis',ranking:['Ranking Diário','Ranking Semanal','Ranking Mensal'],
+ dizimo:'BOA AÇÃO',dizimoTxt:'Ao comprar a boa ação, você não verá mais anúncios e ainda ajudará Chessus!',
+ conquistas:'Conquistas',info:'Créditos',sair:'Sair'},
+ en:{recorde:'Record: ',gratis:'free',ranking:['Daily Ranking','Weekly Ranking','Monthly Ranking'],
+ dizimo:'GOOD ACTION',dizimoTxt:'Buying the good action removes ads and helps Chessus!',
+ conquistas:'Achievements',info:'Credits',sair:'Exit'}};
+
+/* ---------- gameplay (constantes originais) ---------- */
+const SCALE_Y=.15,PERFECT_ERR=.1;
+let cubes=[],falling=[],particles=[],ghost=null,perfectFx=null;
+let count=0,moveSpeed=2.5,moveAcel=.015,lastCube=null,moving=null,isGameOver=false;
+let gameOverT=0,panelShown=false,bestSound=true,cutAlt=false,zoom=1,zoomTarget=1;
+let camY=0,camTarget=0,scorePop=0,crowdBounce=0,bgBand=-1,bgFade=1,prevBg=null;
+let vignette=null,nextPomba=2,pombas=[],cloudX=-200;
+function difficulty(){const m=counters.jogos?counters.jogadas/counters.jogos:0;
+ const c=m>50?1.5:m>40?1.3:m>20?1.2:m>10?1.1:1;moveAcel=.015*c}
+function resetTower(){cubes=[{x:0,z:0,y:0,sx:1,sz:1,base:true}];lastCube=cubes[0];
+ falling=[];particles=[];ghost=null;moving=null;count=0;moveSpeed=2.5;isGameOver=false;
+ panelShown=false;bestSound=true;zoom=zoomTarget=1;camY=camTarget=0;bgBand=-1;vignette=null}
+function spawnCube(){moveSpeed*=(1-moveAcel);
+ if(moveSpeed<1)moveSpeed=1+rr(-.08,.08);
+ const axis=(count%2===0)?'x':'z';
+ const c={x:lastCube.x,z:lastCube.z,y:(1+count)*SCALE_Y,sx:lastCube.sx,sz:lastCube.sz};
+ let from,to;
+ if(axis==='x'){from=lastCube.x-2;to=2;c.x=from}else{from=lastCube.z+2;to=-2;c.z=from}
+ if(count>0||cubes.length>1)ghost={x:lastCube.x,z:lastCube.z,y:lastCube.y+SCALE_Y,
+  sx:lastCube.sx,sz:lastCube.sz,t:0,perfect:false};
+ count++;scorePop=1;
+ moving={cube:c,axis,from,to,t:0,dur:moveSpeed,dir:1};
+ cubes.push(c)}
+function startGame(){invalidateAudio();difficulty();counters.jogos++;saveCounters();resetTower();
+ tela='game';panel=null;musicWanted=true;startMusic();spawnCube();
+ sfx(pick(['risada1','risada2']))}
+function dropCube(){if(!moving||isGameOver)return;const c=moving.cube,axis=moving.axis;
+ const dx=c.x-lastCube.x,dz=c.z-lastCube.z;const delta=axis==='x'?dx:dz;
+ const foot=axis==='x'?c.sx:c.sz;const perfect=Math.abs(delta)<PERFECT_ERR;
+ counters.jogadas++;saveCounters();moving=null;
+ const willRecord=best<count&&bestSound&&count>1;
+ if(perfect){c.x=lastCube.x;c.z=lastCube.z;counters.perfect++;saveCounters();
+  if(!willRecord)sfx('perfect',voiceBusy()?.7:1);perfectFx={t:0};confettiBurst(c);
+  if(ghost){ghost.perfect=true;ghost.t=0}
+  if(c.sx<1.1)c.sx*=1.09;if(c.sz<1.1)c.sz*=1.09;
+ }else{if(!willRecord)sfx(cutAlt?'cubo_a':'cubo_b',voiceBusy()?.7:1);cutAlt=!cutAlt}
+ if(best<count&&bestSound){bestSound=false;if(count>1)sfx('recorde')}
+ if(count>best){best=count;store.set('best',best)}
+ if(Math.abs(delta)>foot&&!perfect){ // game over (igualdade não mata, como o original)
+  invalidateAudio();vignette=null;
+  isGameOver=true;gameOverT=0;panelShown=false;zoomTarget=.55;
+  falling.push({cube:c,vy:0,vx:rr(-.4,.4),rot:0,vr:rr(-1,1)});
+  cubes.pop();scores.unshift({s:count,d:Date.now()});scores=scores.slice(0,30);
+  store.set('scores',scores);return}
+ if(!perfect){const oldSx=c.sx,oldSz=c.sz;
+  if(axis==='x'){c.sx=lastCube.sx-Math.abs(dx);c.x=lastCube.x+dx/2;
+   falling.push({cube:{x:lastCube.x+Math.sign(dx)*(oldSx/2+Math.abs(dx)/2)*0+ (c.x+Math.sign(dx)*(c.sx/2+Math.abs(dx)/2)),z:c.z,y:c.y,sx:Math.abs(dx),sz:oldSz},vy:0,vx:Math.sign(dx)*.5,rot:0,vr:Math.sign(dx)*1.2});
+  }else{c.sz=lastCube.sz-Math.abs(dz);c.z=lastCube.z+dz/2;
+   falling.push({cube:{x:c.x,z:c.z+Math.sign(dz)*(c.sz/2+Math.abs(dz)/2),y:c.y,sx:oldSx,sz:Math.abs(dz)},vy:0,vx:Math.sign(dz)*.5,rot:0,vr:Math.sign(dz)*1.2});}}
+ lastCube=c;camTarget=count*SCALE_Y;
+ maybeVignette();spawnCube()}
+function continueFree(){ // ambos os botões: grátis, ilimitado, sem vídeo/compra
+ counters.continues++;counters.videos++;saveCounters();
+ isGameOver=false;panelShown=false;zoomTarget=1;
+ moveSpeed*=(1+moveAcel+moveAcel*moveAcel);count=Math.max(0,count-1);
+ lastCube.sx=1;lastCube.sz=1; // footprint cheio de volta (caminho pago/vídeo do original)
+ crowdBounce=1;invalidateAudio();sfx('multidao',.45);voice(pick(['puppago1','puppago2','pupvideo1','pupvideo2']));
+ camTarget=count*SCALE_Y;spawnCube()}
+function restartExplode(){for(const c of cubes.slice(1))
+  falling.push({cube:c,vy:rr(0,1),vx:rr(-2,2)*(rnd()<.5?-1:1),rot:0,vr:rr(-2,2)});
+ startGame()}
+function confettiBurst(c){for(let i=0;i<36;i++)particles.push({x:c.x+rr(-.5,.5),z:c.z+rr(-.5,.5),
+ y:c.y+SCALE_Y,vx:rr(-1,1),vy:rr(1.5,3),vz:rr(-1,1),t:0,life:rr(.7,1.3),
+ col:pick(['#ffd23f','#3fa7ff','#ff5d8f','#7CFC00','#ff8c42'])})}
+function bgForCount(){const band=count<10?0:count<20?1:count<30?2:3+Math.min(5,Math.floor((count-30)/12));
+ if(band!==bgBand){prevBg=bgBand>=0?bgName(bgBand):null;bgBand=band;bgFade=0;img(bgName(band))}
+ return bgName(band)}
+function bgName(band){return band<3?THEME[theme].bg[band]:'bg_common_'+(band-2)}
+
+/* ---------- vinhetas pastor/evento ---------- */
+async function maybeVignette(){if(vignette||voiceBusy())return;
+ const every=THEME[theme].pastorEvery;if(count===0||count%every!==0)return;
+ if(theme==='trump'){const n=ri(0,6);
+  if(n<=1){const g=ri(1,6),max=[5,3,2,3,2,2][g-1],f=ri(1,max);
+   vignette={kind:'pastor',group:Math.min(g,5),t:0,side:-1};vignetteVoice('voz_pastor_'+g+'_'+f)}
+  else if(n===2){vignette={kind:'chitus',t:0,side:-1};vignetteVoice('voz_pastor_2_1')}
+  else if(n===3){vignette={kind:'trumpkim',t:0,side:1};
+   const gen=audioGen;const d=await voice('voz_trump_trump_3_1');
+   await new Promise(r=>setTimeout(r,(d||3)*1000));
+   if(gen===audioGen&&vignette)vignetteVoice('voz_trump_kim_3_2')}
+  else if(n===4){vignette={kind:'kim',t:0,side:1};vignetteVoice(pick(['voz_trump_kim_8','voz_trump_kim_9']))}
+  else if(n===5){vignette={kind:'trump',t:0,side:-1};vignetteVoice('voz_trump_trump_5')}
+  else{vignette={kind:'pastortrump',t:0,side:-1};
+   vignetteVoice('voz_trump_pastor_'+pick([1,2,4,6,7]))}
+ }else{const g=ri(1,6);
+  if(g<=5){vignette={kind:'junina',group:g,t:0,side:-1};
+   vignetteVoice('voz_junina_0'+g+'-'+ri(1,2))}
+  else{vignette={kind:'aipara',t:0,side:1,step:0};
+   const seq=['junina_cobra','junina_onde','junina_mentira','junina_para'];
+   const gen=audioGen;
+   for(const nm of seq){if(gen!==audioGen||!vignette)break;
+    const d=await voice(nm).catch(()=>0);
+    if(vignette)vignette.minT=vignette.t+(d||2.6)+.8;
+    await new Promise(r=>setTimeout(r,((d||2.6))*1000))}}}}
+function vignetteVoice(name){const v=vignette;
+ voice(name).then(d=>{if(v&&vignette===v)v.minT=Math.max(4.8,(d||0)+1.1)})}
+function pastorFrames(prefix,g){const out=[];
+ for(let i=0;i<=6;i++){const n=prefix+'_pastor_0'+g+'_'+i;
+  if(imgCache[n]||true)out.push(n)}return out}
+function drawVignette(dt){if(!vignette)return;vignette.t+=dt;const t=vignette.t;
+ const minT=vignette.minT||4.8;
+ const enter=clamp(t/.5,0,1),exit=t>minT-.6?clamp((t-(minT-.6))/.5,0,1):0;
+ const slide=easeIO(enter)*(1-easeIO(exit));if(t>minT){vignette=null;return}
+ const side=vignette.side,baseX=side<0?lerp(-110,78,slide):lerp(W+110,W-78,slide);
+ const bob=Math.sin(t*6)*3,frame=Math.floor(t*8)%4;
+ const FRAMES={junina:{1:[1,2,3,4],2:[0,1,4,5,6],3:[0,1,2,3,4,5],4:[0,1,2,3,4,5],5:[1,2,3,4,5],6:[0,1,2,3]},
+  trump:{1:[0,1,2,3,4],2:[0,1,2,4,5,6],3:[0,1,2,3,4,5],4:[0,1,2,3,4,5],5:[0,1,2,3,4,5]}};
+ const pf=(prefix,g)=>{const idx=FRAMES[prefix][Math.min(g,5)]||[1];
+  return prefix+'_pastor_0'+Math.min(g,5)+'_'+idx[frame%idx.length]};
+ if(vignette.kind==='pastor'||vignette.kind==='pastortrump'||vignette.kind==='chitus'){
+  drawImgC(pf('trump',vignette.group||3),baseX,H-120+bob,112,187);
+  if(vignette.kind==='chitus')drawImgC('trump_Donald_treta_chitus',W-baseX,H-140+bob,140,210);
+ }else if(vignette.kind==='trump'){drawImgC('trump_Donald_treta_08000'+(frame%2?7:1),baseX,H-150+bob,150,224)}
+ else if(vignette.kind==='kim'){drawImgC('trump_Kin000'+(1+frame%5),baseX,H-150+bob,150,219)}
+ else if(vignette.kind==='trumpkim'){drawImgC('trump_Donald_treta_080001',78,H-150+bob,140,209);
+  drawImgC('trump_Kin0001',W-78,H-150-bob,140,204);
+  if(t>2.5)drawImgC('trump_missil',lerp(-80,W+80,clamp((t-2.5)/1.2,0,1)),180,190,68);
+ }else if(vignette.kind==='junina'){drawImgC(pf('junina',vignette.group),baseX,H-120+bob,120,152)}
+ else if(vignette.kind==='aipara'){drawImgC('junina_ai_para_spritesheet_'+(1+frame%5),baseX,H-150+bob,150,180);
+  drawImgC('junina_pastor_06_1',W-baseX,H-160-bob,150,202)}}
+
+/* ---------- desenho iso ---------- */
+function proj(x,y,z){const U=112*zoom;
+ return[W/2+(x-z)*U*.7071, 520*zoom+(1-zoom)*200 - (y-camY)*U*.7071 + (x+z)*U*.3536]}
+function poly(pts,fill){ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);
+ for(let i=1;i<pts.length;i++)ctx.lineTo(pts[i][0],pts[i][1]);ctx.closePath();
+ ctx.fillStyle=fill;ctx.fill()}
+function texPoly(pts,name,shade,repU,repV){
+ /* Mapeamento afim textura->face: pts = [origem, fimU, fimUV, fimV].
+    Correcao 2027-01-01: antes recortava o centro (34%x62%) da textura e
+    esticava na caixa envolvente da face, com a lateral girada -90 graus
+    (listras verticais, notas tortas/borradas). Agora a textura inteira mapeia
+    nos cantos da face, como o material do Unity (texture scale por footprint). */
+ const e=img(name);repU=repU||1;repV=repV||1;
+ ctx.save();ctx.beginPath();
+ ctx.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)ctx.lineTo(pts[i][0],pts[i][1]);
+ ctx.closePath();ctx.clip();
+ const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);
+ const x0=Math.min(...xs),y0=Math.min(...ys),w=Math.max(...xs)-x0,h=Math.max(...ys)-y0;
+ if(e.ready){
+  const u=[(pts[1][0]-pts[0][0])/repU,(pts[1][1]-pts[0][1])/repU];
+  const v=[(pts[3][0]-pts[0][0])/repV,(pts[3][1]-pts[0][1])/repV];
+  for(let i=0;i<repU;i++)for(let j=0;j<repV;j++){
+   ctx.save();
+   ctx.transform(u[0],u[1],v[0],v[1],
+    pts[0][0]+u[0]*i+v[0]*j,pts[0][1]+u[1]*i+v[1]*j);
+   ctx.drawImage(e.el,0,0,1,1);ctx.restore()}
+ }else{ctx.fillStyle='#2e9e4f';ctx.fillRect(x0,y0,w,h)}
+ if(shade){ctx.fillStyle=shade;ctx.fillRect(x0,y0,w,h)}
+ ctx.restore();
+ ctx.save();ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);
+ for(let i=1;i<pts.length;i++)ctx.lineTo(pts[i][0],pts[i][1]);ctx.closePath();
+ ctx.strokeStyle='rgba(0,60,20,.45)';ctx.lineWidth=1;ctx.stroke();ctx.restore()}
+function drawCube(c,alpha){ctx.save();if(alpha!=null)ctx.globalAlpha=alpha;
+ const x0=c.x-c.sx/2,x1=c.x+c.sx/2,z0=c.z-c.sz/2,z1=c.z+c.sz/2,y0=c.y,y1=c.y+SCALE_Y;
+ const A=proj(x0,y1,z0),B=proj(x1,y1,z0),C=proj(x1,y1,z1),D=proj(x0,y1,z1);
+ const D0=proj(x0,y0,z1),C0=proj(x1,y0,z1),B0=proj(x1,y0,z0);
+ texPoly([D,C,C0,D0],'cube_side','rgba(0,0,0,.12)');   // frente-esquerda
+ texPoly([C,B,B0,C0],'cube_side','rgba(0,0,0,.34)');   // frente-direita
+ texPoly([A,B,C,D],'cube_top',null);ctx.restore()}
+function drawPodium(){const x0=-.5,x1=.5,z0=-.5,z1=.5,y1=0,y0=-3.4;
+ const A=proj(x0,y1,z0),B=proj(x1,y1,z0),C=proj(x1,y1,z1),D=proj(x0,y1,z1);
+ const D0=proj(x0,y0,z1),C0=proj(x1,y0,z1),B0=proj(x1,y0,z0);
+ texPoly([D,C,C0,D0],'cube_side','rgba(0,0,0,.10)',1,8);
+ texPoly([C,B,B0,C0],'cube_side','rgba(0,0,0,.28)',1,8);
+ texPoly([A,B,C,D],'cube_top','rgba(0,0,0,.08)')}
+
+/* ---------- telas ---------- */
+/* ---------- entrada original (level0 + clip animCinematicPontual, igual nas 2 versoes) ----------
+   Cena Unity 1080x1920: logos deslizam sobre o fundo, a raiz Splash2d sobe
+   (2,567->3,0s) trazendo a cinematica, quad1..4 entram alternados dos lados
+   completando as 4 vagas pretas de background_cinematic_tower, eventos de
+   som sound0..3 em 3,0/5,0/7,967/10,067s, fadeOut 12,467->14,5s, menu aos
+   15s (tempo2D). Skip liberado pelo evento setSkip em 2,267s: toque pula
+   com fade de 1s (splashHelper.goSkip/delayFade). Sem botao de skip visivel
+   (o botao_skip da cena fica inativo), sem sting de logo (clip sem chamador
+   no IL), musica do tema desde o inicio (audioManagerBase.Start). */
+const ENTRADA_VOZES=[[3.0,'quadrinho1',2.50],[5.0,'quadrinho2',3.09],
+ [7.9667,'quadrinho3',2.75],[10.0667,'quadrinho4',4.84]];
+function curve(keys,t){ // Hermite com tangentes do clip
+ if(t<=keys[0][0])return keys[0][1];
+ for(let i=1;i<keys.length;i++){if(t<=keys[i][0]){
+  const [t0,v0,m0]=keys[i-1],[t1,v1,m1]=keys[i],dt=t1-t0,u=(t-t0)/dt,u2=u*u,u3=u2*u;
+  return (2*u3-3*u2+1)*v0+(u3-2*u2+u)*dt*(m0||0)+(-2*u3+3*u2)*v1+(u3-u2)*dt*(m1||0)}}
+ return keys[keys.length-1][1]}
+function slideX(t,t0,t1,from){ // quad entra do lado e assenta na vaga
+ if(t<=t0)return from;if(t>=t1)return 0;return from*(1-easeIO((t-t0)/(t1-t0)))}
+function unityRect(name,cx,cy,w,h,alpha){ // rect Unity (centro, y pra cima) -> tela
+ drawImg(name,(540+cx-w/2)/1080*W,(960-cy-h/2)/1920*H,w/1080*W,h/1920*H,alpha)}
+function drawEntrada(dt){
+ if(entradaSkipT!=null){entradaSkipT+=dt;
+  if(entradaSkipT>=1){entradaSkipT=null;enterMenu(true);return}}
+ else entradaT+=dt;
+ const t=entradaT;
+ for(const [et,name] of ENTRADA_VOZES)
+  if(t>=et&&!entradaFired.has(name)){entradaFired.add(name);if(unlocked)voice(name)}
+ if(t>=15&&entradaSkipT==null){enterMenu(true);return}
+ const rootY=curve([[0,0,0],[2.5667,0,0],[3.0,1920,0],[14.5,1920,0]],t);
+ const bgAlpha=curve([[0,0.0039,0],[0.3667,1,0],[14.5,1,0]],t);
+ unityRect('bg_quadrinho',0,0,1080,1920,1);                    // SplashSpike
+ unityRect('bg_quadrinho',0,rootY,1080,1920,bgAlpha);          // Splash2d
+ unityRect('splash_gs',curve([[0,1250,0],[0.3667,0,0]],t),568+rootY,1080,954,bgAlpha);
+ unityRect(theme==='junina'?'splash_2d_junina':'splash_2d',curve([[0,-1250,0],[0.3667,-1179,250.588],[1.1333,0,0]],t),-8.07+rootY,1080,954,bgAlpha);
+ unityRect('splash_ip',curve([[0,1250,0],[0.3667,1207,-139.412],[1.1333,1092,-306.667],[1.8667,0,0]],t),-566.5+rootY,1080,954,bgAlpha);
+ const cy=-1920+rootY;                                          // cinematic
+ unityRect('bg_cinematic',0,cy,1080,1920,1);
+ unityRect('quadrinho_1',slideX(t,3.0,3.5,-1250),cy+632,1080,656,1);
+ unityRect('quadrinho_2',slideX(t,5.0,5.7333,1250),
+  cy+curve([[0,270,0],[5.0,275,0],[5.7333,255.6,0]],t),1080,390,1);
+ unityRect('quadrinho_3',slideX(t,7.9667,8.7,-1250),cy-183,1080,516,1);
+ unityRect('quadrinho_4',slideX(t,10.0667,10.6,1250),cy-611.5,1080,697,1);
+ const fade=curve([[0,0,0],[12.4667,0.0039,0.001],[14.5,1,0]],t);
+ if(fade>0){ctx.save();ctx.globalAlpha=fade;ctx.fillStyle='#000';
+  ctx.fillRect(0,(960-(cy+960))/1920*H,W,H);ctx.restore()}
+ if(entradaSkipT!=null){ctx.save();
+  ctx.globalAlpha=clamp(0.0039+(0.5-0.0039)*Math.min(1,entradaSkipT/0.1667),0,1);
+  ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);ctx.restore()}
+ else if(t>=2.2667)hit(0,0,W,H,()=>{ // setSkip: toque pula (fade 1s -> menu)
+  entradaSkipT=0;invalidateAudio();alog('skip','entrada')});
+}
+function menuButton(name,cx,cy,size,fn){const s=size||64;
+ drawImgC(name,cx,cy,s,s);hit(cx-s/2,cy-s/2,s,s,()=>{sfx('botao');fn()})}
+function drawMenu(dt){menuT+=dt;godrayA+=dt*.12;cover(THEME[theme].bg[0]);
+ /* TOPO (ordens do Rodrigo 2027-01-01): ceu/nuvem do fundo completados
+    pra cima ~2cm (76px) pra essa extensao ficar na zona do blur do iPhone,
+    e o Jesus ABAIXO do blur, inteiro, pra ele ver: topo do sprite em y=48,
+    ENCOSTANDO no limite do blur (piso 47) sem entrar nele (ordem dele:
+    "sobe mais um pouquinho... pra encostar Jesus ali naquele limite"),
+    sem cortar topo/cantos, ceu em volta,
+    separado da nuvem. Asset nuvem_topo = nuvem_cima original estendida
+    pra cima com os proprios pixels do topo (sem emenda, sem esticar o
+    Jesus) e alpha solido no topo derretendo pro .55 de antes -- some a
+    faixa cinza da junina. Bandeirinhas FORA do menu: no original elas sao
+    da tela de foto (Canvas/UIFoto/imageBandeiras, ativo so na junina;
+    nuvem_cima tambem e UIFoto) -- no menu viravam triangulos cortados nos
+    cantos, sem logica no ceu. As bandeiras logicas da junina ja estao no
+    fundo embaixo e na logo. */
+ drawImg('nuvem_topo',-20,-122,430,389,1); // extensao ~76px solida no blur, alpha derrete pra .55 embaixo (no asset)
+ ctx.save();ctx.translate(W/2,238);ctx.rotate(godrayA);
+ drawImgC('godray',0,0,430,430,.75);ctx.restore();
+ const pulse=1+Math.sin(menuT*Math.PI)*.012; // respiracao sutil, so no topo
+ drawImgC('chessus_menu',W/2,129,284*pulse,162*pulse,1); // topo y~48, encostando no limite do blur (47) sem entrar
+ const bobY=Math.sin(menuT*2)*4;
+ const lw=theme==='junina'?350:360,lh=lw*(theme==='junina'?397/512:749/939);
+ drawImgC(logoName(),W/2,262+bobY,lw,lh);
+ /* TOCAR NA LOGO TROCA O TEMA (mecânica do Rodrigo, igual Flappy Rola) */
+ hit(W/2-lw/2,262+bobY-lh/2,lw,lh,toggleTheme);
+ if(theme==='junina'){drawImgC('junina_pastor_print',66,H-210,120,195);
+  drawImgC('junina_chessus_print',W-58,H-230,84,228)}
+ else{drawImgC('trump_Donald_treta_080001',70,H-205,134,200);
+  drawImgC('trump_Kin0001',W-70,H-205,128,187)}
+ const cb=crowdBounce>0?Math.sin(crowdBounce*Math.PI)*-14:0;
+ drawImg('multidao',-30,H-118+cb,450,126);
+ drawImgC('btn_play',W/2,H-296,132,133);
+ hit(W/2-66,H-296-66,132,133,()=>{unlockAudio();startGame()});
+ text(T[lang].recorde+best,W/2,H-204,24,'#ffe45e');
+ menuButton('btn_ranking',48,H-52,62,()=>panel='ranking');
+ menuButton('btn_conquistas',122,H-52,62,()=>panel='conquistas');
+ menuButton('btn_dizimo',196,H-52,62,()=>panel='dizimo');
+ menuButton(muted?'btn_som_off':'btn_som_on',268,H-52,62,()=>{
+  muted=!muted;store.set('mute',muted);
+  if(muted){invalidateAudio();stopMusic()}else startMusic()});
+ menuButton('btn_info',342,H-52,62,()=>panel='info');
+ menuButton(lang==='pt'?'btn_idioma_br':'btn_idioma_us',42,TOPFLOOR+34,56,()=>{
+  lang=lang==='pt'?'en':'pt';store.set('lang',lang);img(logoName())});
+ menuButton('btn_premios_pt',W-62,TOPFLOOR+34,92,()=>panel='dizimo');
+ menuButton('btn_share',42,470,52,()=>{const msg='Duvido fazer uma Torre para Chessus maior que a minha. Recorde: '+best+' #TorreparaChessus';
+  if(navigator.share)navigator.share({text:msg}).catch(()=>{})});
+ menuButton('btn_rate',W-42,470,52,()=>{});
+ if(panel)drawPanel()}
+function toggleTheme(){invalidateAudio();
+ theme=theme==='junina'?'trump':'junina';store.set('theme',theme);
+ preloadMenu();preloadCore();startMusic();voice(THEME[theme].intro);
+ crowdBounce=1}
+const ACH=[['young_brother',10,'jogadas'],['gettin_jiggy_wit_it',25,'jogadas'],
+ ['stacktastic',50,'jogadas'],['are_we_there_yet',100,'jogadas'],['here_i_come_chessus',250,'jogadas'],
+ ['almost_there',500,'jogadas'],['stack_master',1000,'jogadas'],['perfection',10,'perfect'],
+ ['thats_the_way_chessus_likes_it',25,'perfect'],['holy_chessus',50,'perfect'],
+ ['this_one_knows_what_to_do',100,'perfect'],['stairway_to_chessus',250,'perfect'],
+ ['chickened_ut',1,'videos'],['can_i_do_it_chessus',10,'videos'],
+ ['this_one_knows_how_to_please_chessus',25,'videos'],['chessus_favorite',50,'videos'],
+ ['loyal_brother',1,'dizimo']];
+let rankTab=0;
+function drawPanel(){ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(0,0,W,H);
+ if(panel==='info')drawImgC('box_info',W/2,H/2,350,382);else drawImgC('box_menus',W/2,H/2+10,356,470);
+ const x0=45,y0=H/2-160;
+ if(panel==='ranking'){text(T[lang].ranking[rankTab],W/2,y0,25,'#ffe45e');
+  drawImgC('seta_ranking',62,H/2,44,47);drawImgC('seta_ranking',W-62,H/2,44,47);
+  hit(35,H/2-30,54,60,()=>rankTab=(rankTab+2)%3);hit(W-89,H/2-30,54,60,()=>rankTab=(rankTab+1)%3);
+  const list=scores.length?scores:[{s:best,d:Date.now()}];
+  list.slice(0,7).forEach((r,i)=>{const y=y0+52+i*40;
+   drawImg(i%2?'ranking_row2':'ranking_row1',70,y-17,250,26);
+   text((i+1)+'.',92,y,18,'#fff','left');text(''+r.s,W-92,y,20,'#ffe45e','right')});
+ }else if(panel==='conquistas'){text(T[lang].conquistas,W/2,y0,27,'#ffe45e');
+  ACH.forEach((a,i)=>{const col=i<9?0:1,row=i%9,x=66+col*168,y=y0+44+row*34;
+   const val=a[2]==='dizimo'?(noAds?1:0):counters[a[2]];
+   const done=val>=a[1];
+   text(a[0].replace(/_/g,' '),x,y,11.5,done?'#7CFC00':'#ddd','left');
+   if(done)drawImgC('checkmark',x+150,y,20,17)});
+ }else if(panel==='dizimo'){text(T[lang].dizimo,W/2,y0+6,32,'#ffe45e');
+  drawImgC('btn_dizimo',W/2,y0+110,150,138);
+  ctx.save();ctx.font='700 16px Arial';ctx.fillStyle='#fff';ctx.textAlign='center';
+  wrapText(T[lang].dizimoTxt,W/2,y0+205,270,21);ctx.restore();
+  drawImgC('btn_preco_dizimo',W/2,y0+290,170,82);
+  text(noAds?'✓':T[lang].gratis,W/2,y0+292,26,'#7a3b00');
+  hit(W/2-85,y0+249,170,82,()=>{noAds=true;store.set('noads',true);sfx('multidao')});
+ }else{text(T[lang].info,W/2,y0,27,'#ffe45e');
+  ctx.save();ctx.font='700 16px Arial';ctx.fillStyle='#fff';ctx.textAlign='center';
+  wrapText('Torre para Chessus\nDo Pastor Metralhadora\n\nFesta Junina + Versão Donald Money\nToque na logo do menu para trocar o tema.\nContinue sempre grátis!',W/2,y0+70,290,24);
+  ctx.restore()}
+ drawImgC('btn_sair',W/2,H/2+215,72,73);
+ hit(W/2-36,H/2+179,72,73,()=>panel=null)}
+function wrapText(t,x,y,maxW,lh){let yy=y;for(const para of t.split('\n')){
+ const words=para.split(' ');let line='';
+ for(const w of words){if(ctx.measureText(line+w).width>maxW&&line){ctx.fillText(line,x,yy);yy+=lh;line=''}
+  line+=w+' '}ctx.fillText(line,x,yy);yy+=lh}}
+
+function drawGame(dt){bgFade=clamp(bgFade+dt*1.4,0,1);
+ if(prevBg&&bgFade<1)cover(prevBg);
+ cover(bgForCount(),bgFade);
+ cloudX+=dt*14;if(cloudX>W+220)cloudX=-220;
+ if(count<41){drawImgC('nuvem_gameplay',cloudX,150,300,140,.8);
+}
+ camY=lerp(camY,camTarget,clamp(dt*2.2,0,1));zoom=lerp(zoom,zoomTarget,clamp(dt*2.4,0,1));
+ if(moving){moving.t+=dt;let p=moving.t/moving.dur;
+  const cyc=Math.floor(p),frac=p-cyc;const e=easeIO(cyc%2?1-frac:frac);
+  const v=lerp(moving.from,moving.to,e);
+  if(moving.axis==='x')moving.cube.x=v;else moving.cube.z=v}
+ if(ghost){ghost.t+=dt;const s=1+.3*easeIO(clamp(ghost.t/.5,0,1))*(ghost.perfect?1.3:1);
+  const a=clamp(1-ghost.t/1.4,0,1)*.28;
+  drawCube({x:ghost.x,z:ghost.z,y:ghost.y-SCALE_Y,sx:ghost.sx*s,sz:ghost.sz*s},a);
+  if(ghost.t>1.5)ghost=null}
+ drawPodium();
+ const sorted=[...cubes].sort((a,b)=>a.y-b.y);
+ for(const c of sorted)if(c.y-camY>-2.2)drawCube(c);
+ for(const f of falling){f.vy+=dt*7;f.cube.y-=f.vy*dt;f.cube.x+=f.vx*dt;f.rot+=f.vr*dt;
+  ctx.save();const p=proj(f.cube.x,f.cube.y,f.cube.z);ctx.translate(p[0],p[1]);ctx.rotate(f.rot*.25);
+  ctx.translate(-p[0],-p[1]);drawCube(f.cube);ctx.restore()}
+ falling=falling.filter(f=>f.cube.y-camY>-4);
+ for(const p of particles){p.t+=dt;p.vy-=dt*4;p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;
+  const s=proj(p.x,p.y,p.z);ctx.fillStyle=p.col;ctx.fillRect(s[0]-3,s[1]-2,6,4)}
+ particles=particles.filter(p=>p.t<p.life);
+ if(count<8||crowdBounce>0){const cb=crowdBounce>0?Math.sin(crowdBounce*Math.PI)*-16:0;
+  drawImg('multidao',-30,H-118+cb+count*16,450,126,clamp(1-count/9,0,1))}
+ if(count>=55)drawImgC('chessus_tall',W/2,190,120,351,.95);
+ /* pombas do tema */
+ nextPomba-=dt;
+ if(nextPomba<0&&count<41){nextPomba=rr(4,6);
+  pombas.push({x:-60,y:rr(120,330),v:rr(55,85),t:rr(0,9)})}
+ for(const b of pombas){b.x+=b.v*dt;b.t+=dt;
+  const frames=THEME[theme].pombas;
+  drawImgC(frames[Math.floor(b.t*10)%frames.length],b.x,b.y+Math.sin(b.t*5)*8,74,68)}
+ pombas=pombas.filter(b=>b.x<W+80);
+ drawVignette(dt);
+ if(perfectFx){perfectFx.t+=dt;const t=perfectFx.t;
+  if(t>1.1)perfectFx=null;else{const s=1+Math.sin(clamp(t*3,0,1)*Math.PI)*.18;
+   drawImgC('perfeccao',W/2,300,300*s,65*s,clamp(1.4-t,0,1))}}
+ scorePop=Math.max(0,scorePop-dt*3);
+ const ss=1+scorePop*.25;
+ text(''+count,W/2,TOPFLOOR+52,64*ss,'#fff');
+ text(T[lang].recorde+best,W/2,TOPFLOOR+104,20,'#ffe45e');
+ if(isGameOver){gameOverT+=dt;if(gameOverT>.5)panelShown=true;
+  if(panelShown)drawGameOver()}
+ else hit(0,0,W,H,dropCube)}
+function drawGameOver(){const dy=H-844;ctx.fillStyle='rgba(0,0,0,.45)';ctx.fillRect(0,0,W,H);
+ drawImgC('box_menus',W/2,430+dy,356,223);
+ text(''+count,W/2,368+dy,54,'#fff');
+ text(T[lang].recorde+best,W/2,412+dy,20,'#ffe45e');
+ /* contagem original: arte presente, timer nunca rodava nos builds (startCount sem chamador) */
+ drawImgC('btn_contagem_regressiva',W/2,478+dy,64,65);
+ drawImgC('btn_contagem_regressiva_anel',W/2,478+dy,64,65);
+ text('5',W/2,480+dy,26,'#fff');
+ /* os DOIS botões originais, ambos continue GRÁTIS e ilimitado */
+ drawImgC('btn_continue_ads',108,612+dy,142,128);
+ drawImgC('btn_continue_pago',W-108,612+dy,142,128);
+ text(T[lang].gratis,108,692+dy,22,'#7CFC00');
+ text(T[lang].gratis,W-108,692+dy,22,'#7CFC00');
+ hit(37,548+dy,142,128,()=>continueFree());
+ hit(W-179,548+dy,142,128,()=>continueFree());
+ drawImgC('btn_replay',108,762+dy,76,77);
+ drawImgC('btn_sair',W-108,762+dy,76,77);
+ hit(70,724+dy,76,77,()=>{sfx('botao');restartExplode()});
+ hit(W-146,724+dy,76,77,()=>{invalidateAudio();panel=null;enterMenu(false)})}
+
+/* ---------- loop / toque ---------- */
+let last=performance.now();
+function frame(now){const rawDt=(now-last)/1000,dt=clamp(rawDt,0,.05);last=now;
+ crowdBounce=Math.max(0,crowdBounce-dt*1.6);hits=[];
+ ctx.clearRect(0,0,W,H);
+ if(tela==='preto'){ctx.fillStyle='#000';ctx.fillRect(0,0,W,H)} // nada comeca antes do toque
+ else if(tela==='entrada')drawEntrada(clamp(rawDt,0,.5)); // animacao Unity anda em tempo real
+ else if(tela==='menu')drawMenu(dt);
+ else drawGame(dt);
+ requestAnimationFrame(frame)}
+function onTap(e){if(!unlocked){unlockAudio();return} // 1o toque so destrava: nao pula/troca tema/joga junto
+ const r=cv.getBoundingClientRect();
+ const x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*H;
+ for(let i=hits.length-1;i>=0;i--){const h=hits[i];
+  if(x>=h.x&&x<=h.x+h.w&&y>=h.y&&y<=h.y+h.h){h.fn();return}}}
+cv.addEventListener('pointerdown',e=>{e.preventDefault();
+ if(tela==='preto')return; // o toque da tela preta so vale ao soltar o dedo
+ onTap(e)},{passive:false});
+cv.addEventListener('pointerup',e=>{if(tela!=='preto')return;
+ e.preventDefault();startFromBlack()},{passive:false});
+cv.addEventListener('touchend',e=>{if(tela!=='preto')return;
+ e.preventDefault();startFromBlack()},{passive:false});
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden){invalidateAudio();stopMusic()}
+ else if(unlocked&&!muted&&musicWanted)startMusic()});
+fitStage();preloadMenu();img('bg_cinematic');img('bg_quadrinho');
+for(let i=1;i<=4;i++)img('quadrinho_'+i);
+['splash_2d','splash_2d_junina','splash_gs','splash_ip','cube_side','cube_top'].forEach(img);
+initAudioCtx(); // decodifica a entrada antes do 1o toque (sem tocar nada)
+if(tela==='preto')preloadMusicFile(); // musica baixada, entrada instantanea no toque
+if(tela==='game'){difficulty();resetTower();spawnCube()}
+if(tela==='menu')preloadMenu();
+window.__tpc={get screen(){return tela},get theme(){return theme},get count(){return count},
+ get isGameOver(){return isGameOver},get panelShown(){return panelShown},get movingPos(){return moving?(moving.axis==='x'?moving.cube.x:moving.cube.z):null},get movingT(){return moving?moving.t:null},get moveSpeed(){return moveSpeed},
+ toggleTheme,startGame,dropCube,continueFree,audioLog,
+ get voiceBusy(){return voiceBusy()},get entradaT(){return entradaT},get unlocked(){return unlocked},
+ get music(){return{src:musicEl.src.split('/').pop(),paused:musicEl.paused,vol:musicEl.volume}},
+ get stageInfo(){const r=document.getElementById('stage').getBoundingClientRect();
+  return{x:r.x,y:r.y,w:r.width,h:r.height,H,TOPFLOOR,canvasW:cv.width,canvasH:cv.height,
+   innerW:innerWidth,innerH:innerHeight}},
+ setMoving(v){if(moving){if(moving.axis==='x')moving.cube.x=v;else moving.cube.z=v}},
+ forceGameOver(){if(moving){moving.cube.x=lastCube.x+3;moving.cube.z=lastCube.z+3;dropCube()}}};
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
